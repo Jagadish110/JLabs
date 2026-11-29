@@ -256,32 +256,6 @@
         /* ============================================================
            RESPONSIVE — 880px and below (tablet portrait + small screens)
            ============================================================ */
-        @media (max-width: 880px) {
-          :is(#work, #work-apps) article {
-            padding: 10px !important;
-          }
-
-          :is(#work, #work-apps) article>div {
-            height: auto !important;
-            min-height: 0 !important;
-            padding: 26px 20px !important;
-            gap: 22px !important;
-          }
-
-          :is(#work, #work-apps) article h3 {
-            font-size: clamp(36px, 9vw, 64px) !important;
-          }
-          /* Work project tabs — stack nicely */
-          :is(#work, #work-apps)>div:nth-child(2) {
-            flex-wrap: wrap !important;
-            gap: 8px !important;
-          }
-
-          :is(#work, #work-apps)>div:nth-child(2)>div {
-            flex-wrap: wrap !important;
-            gap: 6px !important;
-          }
-        }
 
         /* ============================================================
            RESPONSIVE — TABLET (641px – 880px)
@@ -361,20 +335,7 @@
             padding: var(--sec-py) var(--sec-px) !important;
           }
 
-          /* Work cards: single col */
-          :is(#work, #work-apps) [data-pcard] {
-            grid-template-columns: 1fr !important;
-            padding: var(--card-pad) !important;
-            height: auto !important;
-            min-height: auto !important;
-            max-height: none !important;
-            overflow-y: auto !important;
-          }
 
-          :is(#work, #work-apps) article[id] {
-            height: auto !important;
-            min-height: auto !important;
-          }
         }
 
         /* ============================================================
@@ -523,47 +484,6 @@
             gap: 12px !important;
           }
 
-          /* Tab nav row: scroll horizontally, don't wrap arrow+tabs badly */
-          :is(#work, #work-apps)>div:nth-child(2) {
-            padding: 0 var(--work-head-px) 16px !important;
-            flex-wrap: nowrap !important;
-            overflow-x: auto !important;
-            scrollbar-width: none !important;
-            gap: 8px !important;
-            align-items: center !important;
-          }
-
-          :is(#work, #work-apps)>div:nth-child(2)>div {
-            flex-wrap: nowrap !important;
-            gap: 6px !important;
-          }
-
-          :is(#work, #work-apps)>div:nth-child(2) button {
-            flex-shrink: 0 !important;
-            white-space: nowrap !important;
-          }
-
-          /* Project cards: single column, no sticky */
-          :is(#work, #work-apps) article[id] {
-            height: auto !important;
-            min-height: auto !important;
-            overflow: visible !important;
-            padding: 0 8px 8px !important;
-          }
-
-          :is(#work, #work-apps) [data-pcard] {
-            grid-template-columns: 1fr !important;
-            padding: 20px 18px !important;
-            height: auto !important;
-            min-height: auto !important;
-            max-height: none !important;
-            overflow-y: visible !important;
-            gap: 24px !important;
-          }
-
-          :is(#work, #work-apps) article h3 {
-            font-size: clamp(36px, 11vw, 56px) !important;
-          }
           /* ── AI Engineering ───────────────────────────────────── */
           #ai-engineering {
             padding: var(--sec-py) var(--sec-px) !important;
@@ -818,13 +738,7 @@
             width: 48% !important;
           }
 
-          :is(#work, #work-apps) [data-pcard] {
-            grid-template-columns: minmax(0, 1fr) minmax(300px, .85fr) !important;
-          }
 
-          :is(#work, #work-apps) [data-pcard]>* {
-            min-width: 0 !important;
-          }
         }
 
         /* ---------- Tablet: 641–880 ---------- */
@@ -924,41 +838,11 @@
             min-height: 330px !important;
           }
 
-          /* Project tabs remain one horizontal strip. */
-          :is(#work, #work-apps)>div:nth-child(2) {
-            flex-wrap: nowrap !important;
-            overflow-x: auto !important;
-            scrollbar-width: none !important;
-            white-space: nowrap !important;
-          }
 
-          :is(#work, #work-apps)>div:nth-child(2)::-webkit-scrollbar,
           #capabilities>div::-webkit-scrollbar {
             display: none;
           }
 
-          :is(#work, #work-apps)>div:nth-child(2)>div {
-            flex-wrap: nowrap !important;
-            flex-shrink: 0 !important;
-          }
-
-          :is(#work, #work-apps) article[id] {
-            padding: 0 !important;
-          }
-
-          :is(#work, #work-apps) [data-pcard] {
-            grid-template-columns: 1fr !important;
-            padding: 28px !important;
-            min-height: 0 !important;
-            height: auto !important;
-            max-height: none !important;
-            overflow: visible !important;
-          }
-
-          :is(#work, #work-apps) [data-pcard]>* {
-            min-width: 0 !important;
-            max-width: 100% !important;
-          }
           #ai-engineering>div>div[style*="display:grid"],
           #ai-engineering [style*="grid-template-columns:repeat(3"] {
             grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -977,8 +861,6 @@
             grid-template-columns: minmax(0, 1fr) minmax(300px, .9fr) !important;
           }
 
-          /* Prevent long labels from breaking layouts. */
-          :is(#work, #work-apps) button,
           #capabilities span {
             max-width: 100%;
           }
@@ -1231,82 +1113,10 @@
             padding: var(--work-head-py) var(--work-head-px) 24px !important;
           }
 
-          :is(#work, #work-apps)>div:nth-child(2) {
-            display: flex !important;
-            flex-wrap: nowrap !important;
-            overflow-x: auto !important;
-            scrollbar-width: none !important;
-            -webkit-overflow-scrolling: touch !important;
-            padding: 0 var(--work-head-px) 16px !important;
-            gap: 8px !important;
-          }
-
-          :is(#work, #work-apps)>div:nth-child(2)::-webkit-scrollbar {
-            display: none;
-          }
-
-          :is(#work, #work-apps)>div:nth-child(2)>div {
-            display: flex !important;
-            flex-wrap: nowrap !important;
-            gap: 6px !important;
-            flex: 0 0 auto !important;
-          }
-
-          :is(#work, #work-apps)>div:nth-child(2) button {
-            min-height: 42px !important;
-            padding: 9px 13px !important;
-            flex: 0 0 auto !important;
-          }
-
-          :is(#work, #work-apps) article[id] {
-            padding: 0 10px 10px !important;
-            width: 100% !important;
-            max-width: 100% !important;
-            height: auto !important;
-            min-height: 0 !important;
-            overflow: visible !important;
-          }
-
-          :is(#work, #work-apps) [data-pcard] {
-            width: 100% !important;
-            max-width: 100% !important;
-            display: flex !important;
-            flex-direction: column !important;
-            gap: 24px !important;
-            padding: 22px 18px !important;
-            height: auto !important;
-            min-height: 0 !important;
-            max-height: none !important;
-            overflow: visible !important;
-            border-radius: 20px !important;
-          }
-
-          :is(#work, #work-apps) [data-pcard]>* {
-            width: 100% !important;
-            max-width: 100% !important;
-            min-width: 0 !important;
-          }
-
-          :is(#work, #work-apps) article h3 {
-            font-size: clamp(40px, 13vw, 62px) !important;
-            line-height: .84 !important;
-          }
-
-          :is(#work, #work-apps) article p {
-            font-size: 13.5px !important;
-            line-height: 1.55 !important;
-          }
-
-          :is(#work, #work-apps) article a,
-          :is(#work, #work-apps) article button {
-            min-height: 44px !important;
-          }
-
           /* Project visual areas: contain instead of cropping. */
           #proteinix img,
           #distaura img,
           #evcompanion img,
-          #precare img,
           #happybites img,
           #localty img,
           #codesafe img {
@@ -1554,13 +1364,7 @@
             width: 86vw !important;
           }
 
-          :is(#work, #work-apps) [data-pcard] {
-            padding: 18px 15px !important;
-          }
 
-          :is(#work, #work-apps) article h3 {
-            font-size: clamp(38px, 12.5vw, 52px) !important;
-          }
         }
 
         /* ---------- Landscape phones ---------- */
@@ -1576,54 +1380,7 @@
             scroll-behavior: auto !important;
           }
         }
-      
-        /* ---------- Project covers: hover + focus (inline handlers do not bind here) ---------- */
-        [data-cover] {
-          transition: transform .45s cubic-bezier(.16, 1, .3, 1), box-shadow .45s ease;
-        }
 
-        [data-cover]:hover {
-          transform: translateY(-7px);
-        }
-
-        [data-cover="distaura"]:hover {
-          box-shadow: 0 38px 82px rgba(60, 18, 0, .28) !important;
-        }
-
-        [data-cover="precare"]:hover {
-          box-shadow: 0 38px 82px rgba(60, 18, 0, .28) !important;
-        }
-
-        [data-cover="localty"]:hover {
-          box-shadow: 0 46px 96px rgba(60, 18, 0, .28) !important;
-        }
-
-        [data-cover="happybites"]:hover {
-          box-shadow: 0 46px 96px rgba(60, 18, 0, .28) !important;
-        }
-
-        [data-cover="codesafe"]:hover {
-          box-shadow: 0 46px 96px rgba(var(--ink-rgb), .38) !important;
-        }
-
-        [data-cover]:focus-visible,
-        [data-gallery-pill]:focus-visible {
-          outline: 2px solid var(--ink);
-          outline-offset: 4px;
-        }
-
-        /* the chrome strapline has no room on narrow cards */
-        @media (max-width: 900px) {
-
-          [data-chrome-note] {
-            display: none !important;
-          }
-        }
-
-        [data-gallery-pill]:hover {
-          border-color: rgba(var(--ink-rgb), .5) !important;
-          color: var(--ink) !important;
-        }
 
         /* ---------- CTA + link hovers (inline handlers do not bind here) ---------- */
         [data-link-fade="75"]:hover {
@@ -1632,15 +1389,6 @@
 
         [data-link-fade="80"]:hover {
           opacity: .8;
-        }
-
-        [data-nav-arrow]:hover {
-          background: var(--ink) !important;
-          color: #fff !important;
-        }
-
-        [data-cta="waitlist"]:hover {
-          background: #F2661C !important;
         }
 
         [data-cta="case-study"]:hover {
@@ -1901,13 +1649,722 @@
           }
         }
 
-        @media (prefers-reduced-motion: reduce) {
+        /* ---------- Work: web sticky story + mobile phone fan ---------- */
+        .ws,
+        .mf {
+          max-width: 1560px;
+          margin: 0 auto;
+          padding: 0 var(--work-head-px) clamp(40px, 6vw, 110px);
+          box-sizing: border-box;
+        }
 
-          [data-cover],
-          [data-cover]:hover {
-            transition: none;
-            transform: none;
+        .ws {
+          display: grid;
+          grid-template-columns: minmax(0, .9fr) minmax(0, 1.35fr);
+          gap: clamp(28px, 4.5vw, 84px);
+        }
+
+        .ws-step {
+          min-height: 82vh;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          gap: 14px;
+          opacity: .26;
+          transition: opacity .5s ease;
+        }
+
+        .ws-step[data-on="1"] {
+          opacity: 1;
+        }
+
+        .ws-meta {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex-wrap: wrap;
+        }
+
+        .ws-num,
+        .ws-chip,
+        .ws-badge,
+        .ws-tags span,
+        .ws-cta,
+        .ws-kpis span,
+        .ws-url,
+        .ws-progress span,
+        .mf-hint {
+          font-family: 'JetBrains Mono', monospace;
+          text-transform: uppercase;
+        }
+
+        .ws-num {
+          font-size: 11px;
+          letter-spacing: .14em;
+          color: rgba(var(--ink-rgb), .45);
+          margin-right: 4px;
+        }
+
+        .ws-chip {
+          font-size: 10px;
+          letter-spacing: .14em;
+          color: var(--ink);
+          border: 1px solid rgba(var(--ink-rgb), .22);
+          padding: 7px 12px;
+          border-radius: 999px;
+          white-space: nowrap;
+        }
+
+        .ws-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 7px;
+          font-size: 10px;
+          letter-spacing: .14em;
+          color: #fff;
+          padding: 7px 12px;
+          border-radius: 999px;
+          white-space: nowrap;
+        }
+
+        .ws-badge::before {
+          content: "";
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #fff;
+          animation: pulse 2.4s ease-in-out infinite;
+        }
+
+        .ws-title {
+          font-family: 'Big Shoulders Display', sans-serif;
+          font-weight: 900;
+          font-size: clamp(52px, 5.6vw, 96px);
+          line-height: .84;
+          letter-spacing: -.02em;
+          margin: 6px 0 0;
+          color: var(--ink);
+          text-transform: uppercase;
+        }
+
+        .ws-lede {
+          margin: 0;
+          font-size: clamp(17px, 1.35vw, 21px);
+          line-height: 1.35;
+          font-weight: 600;
+          color: var(--ink);
+          max-width: 520px;
+          text-wrap: pretty;
+        }
+
+        .ws-body {
+          margin: 0;
+          font-size: 15px;
+          line-height: 1.6;
+          color: rgba(var(--ink-rgb), .68);
+          max-width: 520px;
+          text-wrap: pretty;
+        }
+
+        .ws-kpis {
+          display: flex;
+          gap: clamp(22px, 3vw, 44px);
+          margin: 4px 0 2px;
+        }
+
+        .ws-kpis b {
+          display: block;
+          font-family: 'Big Shoulders Display', sans-serif;
+          font-weight: 900;
+          font-size: clamp(30px, 2.6vw, 40px);
+          line-height: 1;
+          color: var(--accent2);
+          text-transform: uppercase;
+        }
+
+        .ws-kpis span {
+          display: block;
+          margin-top: 6px;
+          font-size: 10px;
+          letter-spacing: .12em;
+          color: rgba(var(--ink-rgb), .55);
+        }
+
+        .ws-tags {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+
+        .ws-tags span {
+          font-size: 9.5px;
+          letter-spacing: .1em;
+          color: rgba(var(--ink-rgb), .62);
+          background: var(--chip);
+          padding: 6px 10px;
+          border-radius: 999px;
+        }
+
+        .ws-ctas {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+          margin-top: 6px;
+        }
+
+        .ws-cta {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          font-size: 10.5px;
+          letter-spacing: .12em;
+          font-weight: 700;
+          color: var(--surface);
+          background: var(--ink);
+          border: 1px solid var(--ink);
+          padding: 12px 18px;
+          border-radius: 999px;
+          text-decoration: none;
+          cursor: pointer;
+          transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+        }
+
+        .ws-cta:hover {
+          background: var(--accent2);
+          border-color: var(--accent2);
+          transform: translateY(-2px);
+        }
+
+        .ws-cta.ws-ghost {
+          background: transparent;
+          color: var(--ink);
+          border-color: rgba(var(--ink-rgb), .25);
+        }
+
+        .ws-cta.ws-ghost:hover {
+          border-color: var(--ink);
+          background: transparent;
+        }
+
+        .ws-cta:focus-visible,
+        .ws-inline:focus-visible,
+        .mf-fan:focus-visible {
+          outline: 2px solid var(--ink);
+          outline-offset: 4px;
+        }
+
+        .ws-points {
+          list-style: none;
+          margin: 2px 0 0;
+          padding: 0;
+          display: grid;
+          gap: 9px;
+          max-width: 540px;
+        }
+
+        .ws-points li {
+          position: relative;
+          padding-left: 20px;
+          font-size: 14.5px;
+          line-height: 1.5;
+          color: rgba(var(--ink-rgb), .72);
+          text-wrap: pretty;
+        }
+
+        .ws-points li::before {
+          content: "";
+          position: absolute;
+          left: 0;
+          top: .55em;
+          width: 8px;
+          height: 8px;
+          border-radius: 2px;
+          background: var(--accent);
+        }
+
+        .ws-points b {
+          font-weight: 600;
+          color: var(--ink);
+          margin-right: 4px;
+        }
+
+        .ws-role {
+          margin: 0;
+          font-size: 13.5px;
+          color: rgba(var(--ink-rgb), .72);
+        }
+
+        .ws-role span {
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 10px;
+          letter-spacing: .12em;
+          text-transform: uppercase;
+          color: rgba(var(--ink-rgb), .45);
+          margin-right: 6px;
+        }
+
+        .ws-role span:not(:first-child) {
+          margin: 0 6px;
+        }
+
+        .ws-date {
+          font-style: normal;
+          white-space: nowrap;
+        }
+
+        /* browser chrome */
+        .ws-bar {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          height: 32px;
+          padding: 0 14px;
+          background: #F7F1EB;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .ws-bar i {
+          width: 10px;
+          height: 10px;
+          border-radius: 50%;
+          display: block;
+          flex: none;
+        }
+
+        .ws-bar i:nth-child(1) { background: #F26B5B; }
+        .ws-bar i:nth-child(2) { background: #F5BE4F; }
+        .ws-bar i:nth-child(3) { background: #5BC46B; }
+
+        .ws-url {
+          margin-left: 10px;
+          height: 20px;
+          max-width: 300px;
+          flex: 1;
+          display: flex;
+          align-items: center;
+          padding: 0 12px;
+          border-radius: 999px;
+          background: #fff;
+          border: 1px solid var(--line);
+          font-size: 10px;
+          letter-spacing: .06em;
+          text-transform: none;
+          color: rgba(var(--ink-rgb), .55);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .ws-browser,
+        .ws-inline {
+          background: #fff;
+          border: 1px solid rgba(var(--ink-rgb), .12);
+          border-radius: clamp(12px, 1.2vw, 18px);
+          overflow: hidden;
+          box-shadow: 0 40px 90px rgba(60, 18, 0, .16);
+        }
+
+        /* sticky stage */
+        .ws-stage {
+          position: relative;
+        }
+
+        .ws-stage-inner {
+          position: sticky;
+          top: 11vh;
+          height: 78vh;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          gap: 22px;
+        }
+
+        .ws-stage-inner::before {
+          content: "";
+          position: absolute;
+          inset: 8% -4% 14%;
+          background: radial-gradient(70% 60% at 60% 40%, rgba(var(--accent-rgb), .16), rgba(var(--accent-rgb), 0) 70%);
+          z-index: -1;
+        }
+
+        .ws-screen {
+          position: relative;
+          aspect-ratio: 16 / 9;
+          background: var(--surface);
+          overflow: hidden;
+        }
+
+        .ws-screen img {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          opacity: 0;
+          transform: scale(1.04);
+          transition: opacity .6s ease, transform .9s cubic-bezier(.16, 1, .3, 1);
+        }
+
+        .ws-screen img[data-on="1"] {
+          opacity: 1;
+          transform: none;
+        }
+
+        .ws-progress {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 8px;
+        }
+
+        .ws-progress button {
+          all: unset;
+          cursor: pointer;
+          display: flex;
+          flex-direction: column;
+          gap: 9px;
+        }
+
+        .ws-progress i {
+          display: block;
+          height: 3px;
+          border-radius: 2px;
+          background: rgba(var(--ink-rgb), .14);
+          transition: background .35s ease;
+        }
+
+        .ws-progress span {
+          font-size: 9.5px;
+          letter-spacing: .12em;
+          color: rgba(var(--ink-rgb), .4);
+          transition: color .35s ease;
+        }
+
+        .ws-progress button[data-on="1"] i { background: var(--accent); }
+        .ws-progress button[data-on="1"] span { color: var(--ink); }
+
+        /* inline screenshot: shown only when the story stacks */
+        .ws-inline {
+          display: none;
+          padding: 0;
+          margin: 6px 0 4px;
+          cursor: pointer;
+          text-decoration: none;
+          width: 100%;
+          font: inherit;
+          text-align: left;
+        }
+
+        .ws-inline img {
+          display: block;
+          width: 100%;
+          aspect-ratio: 16 / 9;
+          object-fit: cover;
+        }
+
+        /* ---------- mobile apps: phone fan ---------- */
+        .mf-row {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+          gap: clamp(28px, 4.5vw, 84px);
+          align-items: center;
+          padding: clamp(24px, 3vw, 48px) 0;
+        }
+
+        .mf-row + .mf-row {
+          border-top: 1px dashed rgba(var(--ink-rgb), .16);
+        }
+
+        .mf-rev .mf-txt {
+          order: 2;
+        }
+
+        .mf-txt {
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+        }
+
+        .mf-feats {
+          list-style: none;
+          margin: 2px 0;
+          padding: 0;
+          display: grid;
+          gap: 10px;
+        }
+
+        .mf-feats li {
+          display: flex;
+          align-items: flex-start;
+          gap: 12px;
+          font-size: 14.5px;
+          line-height: 1.45;
+          color: rgba(var(--ink-rgb), .82);
+        }
+
+        .mf-feats li::before {
+          content: "";
+          width: 8px;
+          height: 8px;
+          margin-top: 6px;
+          border-radius: 2px;
+          background: var(--accent);
+          flex: none;
+        }
+
+        .mf-fan {
+          all: unset;
+          position: relative;
+          box-sizing: border-box;
+          height: clamp(420px, 40vw, 580px);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+        }
+
+        .mf-fan::before {
+          content: "";
+          position: absolute;
+          width: 80%;
+          aspect-ratio: 1;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(var(--accent-rgb), .24), rgba(var(--accent-rgb), 0) 68%);
+        }
+
+        .mf-phone {
+          position: absolute;
+          width: clamp(160px, 15vw, 228px);
+          aspect-ratio: 740 / 1600;
+          padding: 7px;
+          box-sizing: content-box;
+          border-radius: 34px;
+          background: #14100C;
+          box-shadow: 0 34px 70px rgba(30, 10, 0, .3);
+          transition: transform .7s cubic-bezier(.16, 1, .3, 1);
+        }
+
+        .mf-phone::before {
+          content: "";
+          position: absolute;
+          top: 14px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 28%;
+          height: 16px;
+          border-radius: 999px;
+          background: #14100C;
+          z-index: 2;
+        }
+
+        .mf-phone img {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: top;
+          border-radius: 27px;
+          background: #fff;
+        }
+
+        .mf-p1 { transform: translateX(-62%) rotate(-9deg) scale(.86); }
+        .mf-p2 { z-index: 3; }
+        .mf-p3 { transform: translateX(62%) rotate(9deg) scale(.86); }
+
+        .mf-fan:hover .mf-p1 { transform: translateX(-86%) rotate(-12deg) scale(.88); }
+        .mf-fan:hover .mf-p2 { transform: translateY(-10px); }
+        .mf-fan:hover .mf-p3 { transform: translateX(86%) rotate(12deg) scale(.88); }
+
+        .mf-hint {
+          position: absolute;
+          bottom: 0;
+          left: 50%;
+          transform: translateX(-50%);
+          font-size: 10px;
+          letter-spacing: .14em;
+          color: rgba(var(--ink-rgb), .55);
+          border: 1px solid rgba(var(--ink-rgb), .2);
+          background: var(--surface);
+          padding: 7px 13px;
+          border-radius: 999px;
+          white-space: nowrap;
+          transition: color .2s ease, border-color .2s ease;
+        }
+
+        .mf-fan:hover .mf-hint {
+          color: var(--ink);
+          border-color: var(--ink);
+        }
+
+        /* short laptop screens: keep each case study inside the viewport */
+        @media (min-width: 881px) and (max-height: 860px) {
+          .ws-step { gap: 10px; }
+          .ws-title { font-size: clamp(44px, 4.6vw, 72px); }
+          .ws-lede { font-size: 16px; }
+          .ws-points { gap: 6px; }
+          .ws-points li { font-size: 13.5px; line-height: 1.45; }
+          .ws-kpis b { font-size: 30px; }
+          .ws-cta { padding: 10px 16px; }
+        }
+
+        @media (max-width: 880px) {
+          .ws {
+            grid-template-columns: 1fr;
+            gap: 0;
           }
+
+          .ws-stage {
+            display: none;
+          }
+
+          .ws-step {
+            min-height: 0;
+            opacity: 1;
+            padding: 26px 0 34px;
+          }
+
+          .ws-step + .ws-step {
+            border-top: 1px dashed rgba(var(--ink-rgb), .16);
+          }
+
+          .ws-inline {
+            display: block;
+          }
+
+          .mf-row {
+            grid-template-columns: 1fr;
+            gap: 18px;
+          }
+
+          .mf-rev .mf-txt {
+            order: 0;
+          }
+
+          .mf-fan {
+            height: clamp(380px, 100vw, 520px);
+          }
+
+          .mf-phone {
+            width: clamp(130px, 34vw, 190px);
+          }
+        }
+
+        @media (max-width: 640px) {
+          .ws-title { font-size: clamp(46px, 13vw, 64px); }
+          .ws-body { font-size: 14px; }
+          .ws-cta { padding: 11px 16px; }
+          .mf-p1 { transform: translateX(-58%) rotate(-8deg) scale(.84); }
+          .mf-p3 { transform: translateX(58%) rotate(8deg) scale(.84); }
+        }
+
+        /* ---------- phone-frame video + demo player ---------- */
+        .mf-video {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: top;
+          border-radius: 27px;
+          background: #0A0B0D;
+        }
+
+        .demo-modal {
+          position: fixed;
+          inset: 0;
+          z-index: 400;
+          background: rgba(var(--ink-rgb), .95);
+          overflow: auto;
+          padding: clamp(16px, 3vw, 40px);
+          cursor: zoom-out;
+        }
+
+        .demo-inner {
+          max-width: 1100px;
+          min-height: 100%;
+          margin: 0 auto;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: clamp(14px, 2vw, 24px);
+        }
+
+        .demo-head {
+          width: 100%;
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 20px;
+          flex-wrap: wrap;
+        }
+
+        .demo-kicker,
+        .demo-note,
+        .demo-close {
+          font-family: 'JetBrains Mono', monospace;
+          letter-spacing: .12em;
+          text-transform: uppercase;
+        }
+
+        .demo-kicker {
+          font-size: 10.5px;
+          color: rgba(var(--surface-rgb), .55);
+          margin-bottom: 10px;
+        }
+
+        .demo-title {
+          font-family: 'Big Shoulders Display', sans-serif;
+          font-weight: 900;
+          font-size: clamp(38px, 6vw, 84px);
+          line-height: .86;
+          letter-spacing: -.02em;
+          margin: 0;
+          color: var(--card);
+          text-transform: uppercase;
+        }
+
+        .demo-close {
+          font-size: 11px;
+          color: var(--ink);
+          background: var(--surface);
+          border: none;
+          padding: 13px 22px;
+          border-radius: 999px;
+          cursor: pointer;
+        }
+
+        .demo-phone {
+          height: min(78vh, 860px);
+          aspect-ratio: 576 / 1312;
+          max-width: 100%;
+          padding: 9px;
+          border-radius: 40px;
+          background: #14100C;
+          box-shadow: 0 40px 100px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .08);
+          cursor: default;
+        }
+
+        .demo-phone video {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          border-radius: 31px;
+          background: #0A0B0D;
+        }
+
+        .demo-note {
+          margin: 0;
+          font-size: 10px;
+          color: rgba(var(--surface-rgb), .5);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .ws-step,
+          .ws-screen img,
+          .mf-phone,
+          .ws-cta {
+            transition: none;
+          }
+          .ws-badge::before { animation: none; }
         }
       </style>
 
@@ -2035,7 +2492,7 @@
                 <div>
                   <div
                     style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(30px,3vw,44px);line-height:.9;color:#C93E07;">
-                    05</div>
+                    04</div>
                   <div
                     style="font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.5);text-transform:uppercase;margin-top:6px;">
                     Web apps</div>
@@ -2043,7 +2500,7 @@
                 <div>
                   <div
                     style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(30px,3vw,44px);line-height:.9;color:#C93E07;">
-                    02</div>
+                    03</div>
                   <div
                     style="font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.5);text-transform:uppercase;margin-top:6px;">
                     Mobile apps</div>
@@ -2293,7 +2750,7 @@
           </div>
         </section>
 
-        <!-- ================= FEATURED WORK (tab navigation) ================= -->
+        <!-- ================= WEB APPLICATIONS (sticky scroll story) ================= -->
         <section id="work" style="background:var(--surface);">
           <!-- Section header -->
           <div
@@ -2311,371 +2768,156 @@
               Production websites &amp; SaaS platforms</p>
           </div>
 
-          <!-- Project tabs + nav arrows -->
-          <div
-            style="padding:0 var(--work-head-px) clamp(16px,2vw,28px);display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-            <button type="button" onClick="{{ prevProject }}"
-              style="width:38px;height:38px;border-radius:50%;border:1px solid rgba(var(--ink-rgb),.22);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink);transition:background .2s ease,transform .2s ease;flex:none;"
-              data-nav-arrow="1">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="15 18 9 12 15 6" />
-              </svg>
-            </button>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" onClick="{{ goProject0 }}"
-                style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;padding:8px 16px;border-radius:999px;border:1px solid rgba(var(--ink-rgb),.22);cursor:pointer;white-space:nowrap;transition:all .2s ease;background:{{ tabBg0 }};color:{{ tabFg0 }};">
-                01 Distaura
-              </button>
-              <button type="button" onClick="{{ goProject1 }}"
-                style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;padding:8px 16px;border-radius:999px;border:1px solid rgba(var(--ink-rgb),.22);cursor:pointer;white-space:nowrap;transition:all .2s ease;background:{{ tabBg1 }};color:{{ tabFg1 }};">
-                02 CodeSafe
-              </button>
-              <button type="button" onClick="{{ goProject2 }}"
-                style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;padding:8px 16px;border-radius:999px;border:1px solid rgba(var(--ink-rgb),.22);cursor:pointer;white-space:nowrap;transition:all .2s ease;background:{{ tabBg2 }};color:{{ tabFg2 }};">
-                03 HappyBites
-              </button>
-              <button type="button" onClick="{{ goProject3 }}"
-                style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;padding:8px 16px;border-radius:999px;border:1px solid rgba(var(--ink-rgb),.22);cursor:pointer;white-space:nowrap;transition:all .2s ease;background:{{ tabBg3 }};color:{{ tabFg3 }};">
-                04 Localty
-              </button>
-              <button type="button" onClick="{{ goProject4 }}"
-                style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;padding:8px 16px;border-radius:999px;border:1px solid rgba(var(--ink-rgb),.22);cursor:pointer;white-space:nowrap;transition:all .2s ease;background:{{ tabBg4 }};color:{{ tabFg4 }};">
-                05 Precare AI
-              </button>
+          <div class="ws">
+            <div class="ws-steps">
+
+              <!-- Web 1: Distaura -->
+              <div class="ws-step" id="distaura" data-ws-step="0" data-on="{{ wsOn0 }}">
+                <div class="ws-meta">
+                  <span class="ws-num">01 / 04</span>
+                  <span class="ws-chip">B2B website &middot; lead generation</span>
+                  <span class="ws-badge" style="background:#1B7A3E;">Live</span>
+                </div>
+                <h3 class="ws-title">Distaura</h3>
+                <p class="ws-lede">A live B2B catalogue where Indian businesses browse services with indicative pricing and reach the team on WhatsApp.</p>
+                <ul class="ws-points">
+                  <li><b>Problem</b> Empty catalogue, a broken pricing link, claims that couldn't be backed up, and no way to see where enquiries came from.</li>
+                  <li><b>Built</b> Service catalogue with indicative pricing, WhatsApp contact buttons, a quotation page and enquiry forms.</li>
+                  <li><b>Tracking</b> Google Analytics 4, Meta Pixel and Search Console, with lead conversion tracking on every form.</li>
+                  <li><b>Credibility</b> Rewrote site copy and legal pages, removed unsupported claims, and showed supplier prices as indicative ranges.</li>
+                  <li><b>Next</b> A private founders' CRM portal, in progress.</li>
+                </ul>
+                <div class="ws-kpis">
+                  <div><b>18</b><span>Services in the catalogue</span></div>
+                  <div><b>4</b><span>Tracked enquiry forms</span></div>
+                </div>
+                <p class="ws-role"><span>Role</span> Developer &mdash; build, deploy, analytics <span>&middot;</span> <i class="ws-date">Oct&ndash;Nov 2026</i></p>
+                <div class="ws-tags"><span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>Tailwind CSS 4</span><span>Supabase</span><span>Vercel</span><span>GA4</span><span>Meta Pixel</span></div>
+                <a class="ws-inline" href="https://www.distaura.com/" target="_blank" rel="noopener noreferrer" aria-label="Open distaura.com">
+                  <span class="ws-bar"><i></i><i></i><i></i><span class="ws-url">distaura.com</span></span>
+                  <img src="images/distaura-live.webp" alt="Distaura home page — your distribution partner for India's enterprise market" loading="lazy" />
+                </a>
+                <div class="ws-ctas">
+                  <a class="ws-cta" href="https://www.distaura.com/" target="_blank" rel="noopener noreferrer">Visit distaura.com &#8599;</a>
+                  <a class="ws-cta ws-ghost" href="https://www.distaura.com/products" target="_blank" rel="noopener noreferrer">Browse the catalogue &#8599;</a>
+                </div>
+              </div>
+
+              <!-- Web 2: HappyBites -->
+              <div class="ws-step" id="happybites" data-ws-step="1" data-on="{{ wsOn1 }}">
+                <div class="ws-meta">
+                  <span class="ws-num">02 / 04</span>
+                  <span class="ws-chip">FinTech for education &middot; client project</span>
+                  <span class="ws-badge" style="background:#B85520;">Live demo</span>
+                </div>
+                <h3 class="ws-title">HappyBites</h3>
+                <p class="ws-lede">A cashless campus canteen: parents top up online, students pay with a QR card, and the owner sees every rupee.</p>
+                <ul class="ws-points">
+                  <li><b>Problem</b> Cash and change at a busy counter, no parental say over spending, and no clear view of daily sales or unspent balances.</li>
+                  <li><b>Counter</b> Tap dishes, scan the student's QR card, done. No staff login, so the queue keeps moving.</li>
+                  <li><b>Parents</b> Top up with Razorpay, set daily limits, per-order caps and blocked food categories, or block the card.</li>
+                  <li><b>Owner</b> Sales today and all-time, trends by day, week and month, best sellers, and a &ldquo;where the money is&rdquo; breakdown, plus menu, offers and cash top-ups.</li>
+                  <li><b>Money safety</b> The server prices every order, parent limits are checked in the same database transaction as the payment, and no payment can be credited twice.</li>
+                  <li><b>Next</b> Payments run in Razorpay test mode; the real launch is pending.</li>
+                </ul>
+                <div class="ws-kpis">
+                  <div><b>3</b><span>Portals in one app</span></div>
+                  <div><b>37</b><span>Automated tests</span></div>
+                </div>
+                <p class="ws-role"><span>Role</span> Sole designer and full-stack developer <span>&middot;</span> <i class="ws-date">Oct&ndash;Nov 2026, 6 weeks</i></p>
+                <div class="ws-tags"><span>React 18</span><span>Vite</span><span>React Router</span><span>Node.js</span><span>Express</span><span>SQLite</span><span>Razorpay</span><span>Vercel</span></div>
+                <a class="ws-inline" href="https://www.happybitess.com/" target="_blank" rel="noopener noreferrer" aria-label="Open the HappyBites live demo">
+                  <span class="ws-bar"><i></i><i></i><i></i><span class="ws-url">happybitess.com</span></span>
+                  <img src="images/happybites-cover.webp" alt="HappyBites — prepaid QR wallet for a campus canteen" loading="lazy" />
+                </a>
+                <div class="ws-ctas">
+                  <a class="ws-cta" href="https://www.happybitess.com/" target="_blank" rel="noopener noreferrer">View live demo &#8599;</a>
+                  <a class="ws-cta ws-ghost" href="https://github.com/Jagadish110/Happybites" target="_blank" rel="noopener noreferrer">View code on GitHub &#8599;</a>
+                </div>
+              </div>
+
+              <!-- Web 3: Localty -->
+              <div class="ws-step" id="localty" data-ws-step="2" data-on="{{ wsOn2 }}">
+                <div class="ws-meta">
+                  <span class="ws-num">03 / 04</span>
+                  <span class="ws-chip">Hyperlocal marketplace &middot; web + Android</span>
+                  <span class="ws-badge" style="background:#1B7A3E;">Live</span>
+                </div>
+                <h3 class="ws-title">Localty</h3>
+                <p class="ws-lede">One platform to order food and groceries from shops nearby, where sellers run their shop and riders deliver, all in the same app.</p>
+                <ul class="ws-points">
+                  <li><b>Problem</b> Small restaurants and kirana stores have no simple way to take orders online, and big delivery apps charge high commissions and leave them out.</li>
+                  <li><b>Customers</b> Shops near your location, guest browsing, dish photo galleries, and a cart that warns you when a shop is closed.</li>
+                  <li><b>Sellers</b> Menus with several photos per dish, shop banner and profile, a checked FSSAI licence upload, and incoming orders with address and map link.</li>
+                  <li><b>Riders</b> Order alerts that reach the phone even when the app is closed, with the customer's name, address and item photos before pickup.</li>
+                  <li><b>Android</b> One app with Customer, Seller and Rider modes, now in device testing ahead of the Play Store.</li>
+                  <li><b>Payments</b> Cash on delivery in the app; Cashfree payments with automatic seller payouts are wired up on the web.</li>
+                </ul>
+                <div class="ws-kpis">
+                  <div><b>3</b><span>Roles, one app and backend</span></div>
+                  <div><b>47</b><span>DB migrations with access rules</span></div>
+                </div>
+                <p class="ws-role"><span>Team</span> Own product, built with Arpit Kumar <span>&middot;</span> <i class="ws-date">Live since Nov 2026</i></p>
+                <div class="ws-tags"><span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>Fastify</span><span>Supabase</span><span>Expo / React Native</span><span>Firebase FCM</span><span>Cashfree</span><span>Vercel</span></div>
+                <a class="ws-inline" href="https://www.localty.in/" target="_blank" rel="noopener noreferrer" aria-label="Open localty.in">
+                  <span class="ws-bar"><i></i><i></i><i></i><span class="ws-url">localty.in</span></span>
+                  <img src="images/localty-cover.webp" alt="Localty — order food and groceries from shops nearby" loading="lazy" />
+                </a>
+                <div class="ws-ctas">
+                  <a class="ws-cta" href="https://www.localty.in/" target="_blank" rel="noopener noreferrer">Visit localty.in &#8599;</a>
+                </div>
+              </div>
+
+              <!-- Web 4: CodeSafe -->
+              <div class="ws-step" id="codesafe" data-ws-step="3" data-on="{{ wsOn3 }}">
+                <div class="ws-meta">
+                  <span class="ws-num">04 / 04</span>
+                  <span class="ws-chip">AI security analysis</span>
+                </div>
+                <h3 class="ws-title">CodeSafe</h3>
+                <p class="ws-lede">Multi-agent security scanner for AI-generated code</p>
+                <p class="ws-body">Six specialist AI agents scan a codebase in parallel &mdash; secrets, authentication, injection, cryptography, AI anti-patterns and production readiness. It builds a dependency graph instead of scanning files one by one.</p>
+                <div class="ws-kpis">
+                  <div><b>6</b><span>Specialist AI agents</span></div>
+                  <div><b>Graph</b><span>Dependency-aware scan</span></div>
+                </div>
+                <div class="ws-tags"><span>Multi-agent</span><span>Static analysis</span><span>Full-stack</span></div>
+                <a class="ws-inline" href="https://codesafe.co.in/" target="_blank" rel="noopener noreferrer" aria-label="Open codesafe.co.in">
+                  <span class="ws-bar"><i></i><i></i><i></i><span class="ws-url">codesafe.co.in</span></span>
+                  <img src="images/codesafe-live.webp" alt="CodeSafe home page — secure your AI-generated code" loading="lazy" />
+                </a>
+                <div class="ws-ctas">
+                  <a class="ws-cta" href="https://codesafe.co.in/" target="_blank" rel="noopener noreferrer">Visit codesafe.co.in &#8599;</a>
+                  <button type="button" class="ws-cta ws-ghost" onClick="{{ openCodesafe }}">View screens</button>
+                </div>
+              </div>
+
             </div>
-            <button type="button" onClick="{{ nextProject }}"
-              style="width:38px;height:38px;border-radius:50%;border:1px solid rgba(var(--ink-rgb),.22);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink);transition:background .2s ease,transform .2s ease;flex:none;"
-              data-nav-arrow="1">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
-            </button>
-          </div>
 
-          <!-- Project cards (shown/hidden by activeProject state) -->
-          <div ref="{{ projStage }}" style="padding:0 var(--work-head-px) clamp(26px,3vw,54px);">
-
-            <!-- Web 1: Distaura -->
-            <sc-if value="{{ showProject0 }}" hint-placeholder-val="{{ true }}">
-              <article id="distaura" style="">
-                <div data-pcard="1"
-                  style="width:100%;max-width:1560px;overflow:hidden;box-sizing:border-box;margin:0 auto;background-color:var(--surface);background-image:radial-gradient(rgba(26,17,8,.055) 1px, transparent 1px),radial-gradient(120% 90% at 100% 0%, rgba(242,102,28,.10) 0%, rgba(242,102,28,0) 55%),linear-gradient(180deg, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 34%);background-size:22px 22px, 100% 100%, 100% 100%;background-position:0 0, 0 0, 0 0;border:1px solid rgba(var(--ink-rgb),.12);border-radius:clamp(20px,2.4vw,38px);box-shadow:0 40px 90px rgba(60,18,0,.14);padding:clamp(16px,2.6vh,48px) clamp(20px,2.4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(16px,2.2vw,44px);align-items:center;align-content:center;">
-                <div style="display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;justify-content:center;">
-                  <!-- Distaura cover — platform overview -->
-                  <div style="position:relative;width:100%;max-width:calc(min(44svh,450px) * 1671 / 941);margin:0 auto;">
-                    <div aria-hidden="true"
-                      style="position:absolute;inset:clamp(-14px,-1.6vw,-8px);border-radius:clamp(16px,2.2vw,26px);background:radial-gradient(85% 75% at 50% 10%, rgba(27,122,62,.18) 0%, rgba(242,102,28,.12) 48%, rgba(242,102,28,0) 72%);"></div>
-                    <a href="https://www.distaura.com/" target="_blank" rel="noopener noreferrer"
-                      data-cover="distaura" aria-label="Open distaura.com in a new tab"
-                      style="position:relative;display:block;width:100%;box-sizing:border-box;overflow:hidden;cursor:pointer;border:1px solid rgba(var(--ink-rgb),.12);border-radius:clamp(10px,1.4vw,18px);background:#FFFFFF;box-shadow:0 34px 72px rgba(var(--ink-rgb),.22);transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s ease;">
-                      <img src="images/distaura-cover.webp" alt="Distaura — the virtual distribution company for modern businesses"
-                        style="width:100%;display:block;border-radius:inherit;" />
-                    </a>
-                  </div>
-                  <a href="https://www.distaura.com/products" target="_blank" rel="noopener noreferrer"
-                    data-gallery-pill="1"
-                    style="display:inline-flex;align-items:center;gap:8px;background:transparent;color:rgba(var(--ink-rgb),.72);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;font-weight:600;padding:8px 16px;border-radius:999px;text-transform:uppercase;border:1px solid rgba(var(--ink-rgb),.2);cursor:pointer;transition:all .2s ease;text-decoration:none;">
-                    <span>Browse the live catalogue</span>
-                    <span>&#8599;</span>
-                  </a>
-                </div>
-                  <div
-                    style="min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;display:flex;flex-direction:column;justify-content:center;">
-                    <div
-                      style="display:flex;align-items:center;gap:min(12px,1.7vh);margin-bottom:min(16px,2.1vh);flex-wrap:wrap;">
-                      <span
-                        style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:40px;line-height:1;color:rgba(var(--ink-rgb),.28);">01</span>
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:var(--ink);border:1px solid rgba(var(--ink-rgb),.22);padding:7px 13px;border-radius:999px;white-space:nowrap;">B2B
-                        SOFTWARE DISTRIBUTION &middot; INDIA</span>
-                      <span
-                        style="display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:#fff;background:#1B7A3E;padding:7px 13px;border-radius:999px;white-space:nowrap;"><span
-                          style="width:6px;height:6px;border-radius:50%;background:#fff;animation:pulse 2.4s ease-in-out infinite;"></span>LIVE</span>
-                    </div>
-                    <h3
-                      style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(40px,5.2vw,88px);line-height:.86;letter-spacing:-.02em;margin:0 0 min(10px,1.5vh);color:var(--ink);text-transform:uppercase;">
-                      Distaura</h3>
-                    <p
-                      style="font-size:min(15px,2.75vh);line-height:1.55;color:rgba(var(--ink-rgb),.72);margin:0 0 min(12px,1.8vh);max-width:480px;text-wrap:pretty;font-weight:500;">
-                      The virtual distribution company for modern businesses</p>
-                    <p
-                      style="font-size:min(14px,2.5vh);line-height:1.55;color:rgba(var(--ink-rgb),.62);margin:0 0 min(18px,2.1vh);max-width:480px;text-wrap:pretty;">
-                      A two-sided platform that connects software and service suppliers with Indian businesses.
-                      Suppliers reach the market without building a local sales team; businesses get vetted solutions
-                      matched to their problem, priced in rupees and invoiced GST-compliant under one vendor of
-                      record.</p>
-                    <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:min(14px,2.1vh);">
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.7);border:1px solid rgba(var(--ink-rgb),.16);padding:7px 12px;border-radius:999px;white-space:nowrap;">MARKETPLACE</span>
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.7);border:1px solid rgba(var(--ink-rgb),.16);padding:7px 12px;border-radius:999px;white-space:nowrap;">NEXT.JS</span>
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.7);border:1px solid rgba(var(--ink-rgb),.16);padding:7px 12px;border-radius:999px;white-space:nowrap;">B2B
-                        COMMERCE</span>
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.7);border:1px solid rgba(var(--ink-rgb),.16);padding:7px 12px;border-radius:999px;white-space:nowrap;">PRODUCT</span>
-                    </div>
-                    <ul style="list-style:none;padding:0;margin:0 0 min(18px,2.1vh);display:grid;gap:7px;">
-                      <li
-                        style="display:flex;gap:11px;align-items:baseline;font-size:13px;color:rgba(var(--ink-rgb),.72);">
-                        <span
-                          style="width:5px;height:5px;background:var(--ink);flex:none;border-radius:50%;"></span>Supplier
-                        onboarding &mdash; register, get verified, list services and availability
-                      </li>
-                      <li
-                        style="display:flex;gap:11px;align-items:baseline;font-size:13px;color:rgba(var(--ink-rgb),.72);">
-                        <span
-                          style="width:5px;height:5px;background:var(--ink);flex:none;border-radius:50%;"></span>Filterable
-                        catalogue by category, city and billing model
-                      </li>
-                      <li
-                        style="display:flex;gap:11px;align-items:baseline;font-size:13px;color:rgba(var(--ink-rgb),.72);">
-                        <span
-                          style="width:5px;height:5px;background:var(--ink);flex:none;border-radius:50%;"></span>Procurement
-                        desk for vendor agreements, PO invoicing and multi-seat quotes
-                      </li>
-                    </ul>
-                    <div style="display:flex;align-items:center;gap:12px;margin-top:min(8px,1vh);flex-wrap:wrap;">
-                      <a href="https://www.distaura.com/" target="_blank" rel="noopener noreferrer"
-                        style="display:inline-flex;align-items:center;gap:min(10px,1.5vh);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;color:#fff;background:#F2661C;padding:14px 24px;border-radius:999px;white-space:nowrap;text-decoration:none;font-weight:600;transition:transform .3s ease, background .3s ease;"
-                        data-cta="codesafe">VISIT DISTAURA.COM <span style="font-size:13px;">&#8599;</span></a>
-                    </div>
+            <!-- Sticky stage: swaps the screen as the story scrolls (desktop only) -->
+            <div class="ws-stage" aria-hidden="true">
+              <div class="ws-stage-inner">
+                <div class="ws-browser">
+                  <span class="ws-bar"><i></i><i></i><i></i><span class="ws-url">{{ wsUrl }}</span></span>
+                  <div class="ws-screen">
+                    <img data-on="{{ wsOn0 }}" src="images/distaura-live.webp" alt="" />
+                    <img data-on="{{ wsOn1 }}" src="images/happybites-cover.webp" alt="" />
+                    <img data-on="{{ wsOn2 }}" src="images/localty-cover.webp" alt="" />
+                    <img data-on="{{ wsOn3 }}" src="images/codesafe-live.webp" alt="" />
                   </div>
                 </div>
-              </article>
-            </sc-if>
-
-<!-- Web 2: CodeSafe -->
-            <sc-if value="{{ showProject1 }}" hint-placeholder-val="{{ false }}">
-              <article id="codesafe" style="">
-                <div data-pcard="1"
-                  style="width:100%;max-width:1560px;overflow:hidden;box-sizing:border-box;margin:0 auto;background-color:var(--surface);background-image:radial-gradient(rgba(26,17,8,.055) 1px, transparent 1px),radial-gradient(120% 90% at 100% 0%, rgba(242,102,28,.10) 0%, rgba(242,102,28,0) 55%),linear-gradient(180deg, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 34%);background-size:22px 22px, 100% 100%, 100% 100%;background-position:0 0, 0 0, 0 0;border:1px solid rgba(var(--ink-rgb),.12);border-radius:clamp(20px,2.4vw,38px);box-shadow:0 40px 90px rgba(60,18,0,.14);padding:clamp(16px,2.6vh,48px) clamp(20px,2.4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(16px,2.2vw,44px);align-items:center;align-content:center;">
-                <div style="display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;justify-content:center;">
-                                    <!-- CodeSafe cover — product overview -->
-                  <div style="position:relative;width:100%;max-width:calc(min(44svh,450px) * 1671 / 941);margin:0 auto;">
-                    <div aria-hidden="true"
-                      style="position:absolute;inset:clamp(-14px,-1.6vw,-8px);border-radius:clamp(16px,2.2vw,26px);background:radial-gradient(85% 75% at 50% 0%, rgba(242,102,28,.2) 0%, rgba(242,102,28,0) 68%);"></div>
-                    <div data-cover="codesafe"
-                      style="position:relative;width:100%;box-sizing:border-box;overflow:hidden;border:1px solid rgba(var(--ink-rgb),.12);border-radius:clamp(10px,1.4vw,18px);background:#FFFFFF;box-shadow:0 34px 72px rgba(var(--ink-rgb),.24);transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s ease;">
-                      <img src="images/codesafe-cover.webp" alt="CodeSafe — find security vulnerabilities before they reach production"
-                        style="width:100%;display:block;border-radius:inherit;" />
-                    </div>
-                  </div>
+                <div class="ws-progress">
+                  <button type="button" tabindex="-1" data-on="{{ wsDone0 }}" onClick="{{ wsGo0 }}"><i></i><span>Distaura</span></button>
+                  <button type="button" tabindex="-1" data-on="{{ wsDone1 }}" onClick="{{ wsGo1 }}"><i></i><span>HappyBites</span></button>
+                  <button type="button" tabindex="-1" data-on="{{ wsDone2 }}" onClick="{{ wsGo2 }}"><i></i><span>Localty</span></button>
+                  <button type="button" tabindex="-1" data-on="{{ wsDone3 }}" onClick="{{ wsGo3 }}"><i></i><span>CodeSafe</span></button>
                 </div>
-                  <div
-                    style="min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;display:flex;flex-direction:column;justify-content:center;">
-                    <div style="display:flex;align-items:center;gap:min(12px,1.7vh);margin-bottom:min(16px,2.1vh);">
-                      <span
-                        style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:40px;line-height:1;color:rgba(var(--ink-rgb),.28);">02</span>
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:var(--ink);border:1px solid rgba(var(--ink-rgb),.22);padding:7px 13px;border-radius:999px;white-space:nowrap;">AI
-                        SECURITY ANALYSIS</span>
-                    </div>
-                    <h3
-                      style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(40px,5.2vw,88px);line-height:.86;letter-spacing:-.02em;margin:0 0 min(10px,1.5vh);color:var(--ink);text-transform:uppercase;">
-                      CodeSafe</h3>
-                    <p
-                      style="font-size:min(15px,2.75vh);line-height:1.55;color:rgba(var(--ink-rgb),.72);margin:0 0 min(12px,1.8vh);max-width:480px;text-wrap:pretty;font-weight:500;">
-                      Multi-agent security scanner for AI-generated code</p>
-                    <p
-                      style="font-size:min(14px,2.5vh);line-height:1.55;color:rgba(var(--ink-rgb),.62);margin:0 0 min(18px,2.1vh);max-width:480px;text-wrap:pretty;">
-                      Six specialist AI agents scan a codebase in parallel &mdash; covering secrets, authentication,
-                      injection, cryptography, AI anti-patterns and production readiness. Builds a dependency graph
-                      instead of scanning files individually.</p>
-                    <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:min(18px,2.1vh);">
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.7);border:1px solid rgba(var(--ink-rgb),.16);padding:7px 12px;border-radius:999px;white-space:nowrap;">MULTI-AGENT</span>
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.7);border:1px solid rgba(var(--ink-rgb),.16);padding:7px 12px;border-radius:999px;white-space:nowrap;">STATIC
-                        ANALYSIS</span>
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.7);border:1px solid rgba(var(--ink-rgb),.16);padding:7px 12px;border-radius:999px;white-space:nowrap;">FULL-STACK</span>
-                    </div>
-                    <a href="https://codesafe.co.in/" target="_blank" rel="noopener"
-                      style="display:inline-flex;align-items:center;gap:min(10px,1.5vh);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;color:#fff;background:#F2661C;padding:14px 24px;border-radius:999px;white-space:nowrap;transition:transform .3s ease, background .3s ease;"
-                      data-cta="codesafe">VISIT CODESAFE.CO.IN <span
-                        style="font-size:13px;">&#8599;</span></a>
-                  </div>
-                </div>
-              </article>
-            </sc-if>
-
-            <!-- Web 3: HappyBites -->
-            <sc-if value="{{ showProject2 }}" hint-placeholder-val="{{ false }}">
-              <article id="happybites" style="">
-                <div data-pcard="1"
-                  style="width:100%;max-width:1560px;overflow:hidden;box-sizing:border-box;margin:0 auto;background-color:var(--surface);background-image:radial-gradient(rgba(26,17,8,.055) 1px, transparent 1px),radial-gradient(120% 90% at 100% 0%, rgba(242,102,28,.10) 0%, rgba(242,102,28,0) 55%),linear-gradient(180deg, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 34%);background-size:22px 22px, 100% 100%, 100% 100%;background-position:0 0, 0 0, 0 0;border:1px solid rgba(var(--ink-rgb),.12);border-radius:clamp(20px,2.4vw,38px);box-shadow:0 40px 90px rgba(60,18,0,.14);padding:clamp(16px,2.6vh,48px) clamp(20px,2.4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(16px,2.2vw,44px);align-items:center;align-content:center;">
-                <div style="display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;justify-content:center;">
-                                    <!-- HappyBites cover — product overview -->
-                  <div style="position:relative;width:100%;max-width:calc(min(44svh,450px) * 1672 / 941);margin:0 auto;">
-                    <div aria-hidden="true"
-                      style="position:absolute;inset:clamp(-14px,-1.6vw,-8px);border-radius:clamp(16px,2.2vw,26px);background:radial-gradient(85% 75% at 50% 0%, rgba(242,102,28,.2) 0%, rgba(242,102,28,0) 68%);"></div>
-                    <div data-cover="happybites"
-                      style="position:relative;width:100%;box-sizing:border-box;overflow:hidden;border:1px solid rgba(var(--ink-rgb),.12);border-radius:clamp(10px,1.4vw,18px);background:#FFFFFF;box-shadow:0 34px 72px rgba(var(--ink-rgb),.24);transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s ease;">
-                      <img src="images/happybites-cover.webp" alt="HappyBites — campus canteen wallet: counter, parent and owner portals"
-                        style="width:100%;display:block;border-radius:inherit;" />
-                    </div>
-                  </div>
-                </div>
-                  <div
-                    style="min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;display:flex;flex-direction:column;justify-content:center;">
-                    <div style="display:flex;align-items:center;gap:min(12px,1.7vh);margin-bottom:min(16px,2.1vh);">
-                      <span
-                        style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:40px;line-height:1;color:rgba(var(--ink-rgb),.28);">03</span>
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:var(--ink);border:1px solid rgba(var(--ink-rgb),.22);padding:7px 13px;border-radius:999px;white-space:nowrap;">CAMPUS
-                        CANTEEN WALLET</span>
-                      <span
-                        style="display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:#fff;background:#B85520;padding:7px 13px;border-radius:999px;white-space:nowrap;"><span
-                          style="width:6px;height:6px;border-radius:50%;background:#fff;animation:pulse 2.4s ease-in-out infinite;"></span>IN TESTING</span>
-                    </div>
-                    <h3
-                      style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(40px,5.2vw,88px);line-height:.86;letter-spacing:-.02em;margin:0 0 min(10px,1.5vh);color:var(--ink);text-transform:uppercase;">
-                      HappyBites</h3>
-                    <p
-                      style="font-size:min(15px,2.75vh);line-height:1.55;color:rgba(var(--ink-rgb),.72);margin:0 0 min(12px,1.8vh);max-width:480px;text-wrap:pretty;font-weight:500;">
-                      Prepaid QR wallet for a campus canteen</p>
-                    <p
-                      style="font-size:min(14px,2.5vh);line-height:1.55;color:rgba(var(--ink-rgb),.62);margin:0 0 min(18px,2.1vh);max-width:480px;text-wrap:pretty;">
-                      Client project with three portals &mdash; a fast counter for staff, a parent portal for top-ups
-                      and spending limits, and an owner dashboard for sales. Prices, limits and Razorpay payments are
-                      enforced server-side, so the wallet always adds up.</p>
-                    <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:min(18px,2.1vh);">
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.7);border:1px solid rgba(var(--ink-rgb),.16);padding:7px 12px;border-radius:999px;white-space:nowrap;">REACT</span>
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.7);border:1px solid rgba(var(--ink-rgb),.16);padding:7px 12px;border-radius:999px;white-space:nowrap;">EXPRESS</span>
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.7);border:1px solid rgba(var(--ink-rgb),.16);padding:7px 12px;border-radius:999px;white-space:nowrap;">SQLITE</span>
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.7);border:1px solid rgba(var(--ink-rgb),.16);padding:7px 12px;border-radius:999px;white-space:nowrap;">RAZORPAY</span>
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.7);border:1px solid rgba(var(--ink-rgb),.16);padding:7px 12px;border-radius:999px;white-space:nowrap;">FULL-STACK</span>
-                    </div>
-                    <a href="https://happybites-git-client-demo-jagadish110s-projects.vercel.app/" target="_blank" rel="noopener noreferrer"
-                      style="display:inline-flex;align-items:center;gap:min(10px,1.5vh);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;color:#fff;background:#F2661C;padding:14px 24px;border-radius:999px;white-space:nowrap;transition:transform .3s ease, background .3s ease;"
-                      data-cta="codesafe">VIEW LIVE DEMO <span
-                        style="font-size:13px;">&#8599;</span></a>
-                  </div>
-                </div>
-              </article>
-            </sc-if>
-
-            <!-- Web 4: Localty -->
-            <sc-if value="{{ showProject3 }}" hint-placeholder-val="{{ false }}">
-              <article id="localty" style="">
-                <div data-pcard="1"
-                  style="width:100%;max-width:1560px;overflow:hidden;box-sizing:border-box;margin:0 auto;background-color:var(--surface);background-image:radial-gradient(rgba(26,17,8,.055) 1px, transparent 1px),radial-gradient(120% 90% at 100% 0%, rgba(242,102,28,.10) 0%, rgba(242,102,28,0) 55%),linear-gradient(180deg, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 34%);background-size:22px 22px, 100% 100%, 100% 100%;background-position:0 0, 0 0, 0 0;border:1px solid rgba(var(--ink-rgb),.12);border-radius:clamp(20px,2.4vw,38px);box-shadow:0 40px 90px rgba(60,18,0,.14);padding:clamp(16px,2.6vh,48px) clamp(20px,2.4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(16px,2.2vw,44px);align-items:center;align-content:center;">
-                <div style="display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;justify-content:center;">
-                                    <!-- Localty cover — marketplace home -->
-                  <div style="position:relative;width:100%;max-width:calc(min(44svh,450px) * 1122 / 746);margin:0 auto;">
-                    <div aria-hidden="true"
-                      style="position:absolute;inset:clamp(-14px,-1.6vw,-8px);border-radius:clamp(16px,2.2vw,26px);background:radial-gradient(85% 75% at 50% 0%, rgba(242,102,28,.2) 0%, rgba(242,102,28,0) 68%);"></div>
-                    <div data-cover="localty"
-                      style="position:relative;width:100%;box-sizing:border-box;overflow:hidden;border:1px solid rgba(var(--ink-rgb),.12);border-radius:clamp(10px,1.4vw,18px);background:#FFFFFF;box-shadow:0 34px 72px rgba(var(--ink-rgb),.24);transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s ease;">
-                      <img src="images/localty-cover.webp" alt="Localty — real food from the shops on your own street"
-                        style="width:100%;display:block;border-radius:inherit;" />
-                    </div>
-                  </div>
-                </div>
-                  <div
-                    style="min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;display:flex;flex-direction:column;justify-content:center;">
-                    <div style="display:flex;align-items:center;gap:min(12px,1.7vh);margin-bottom:min(16px,2.1vh);">
-                      <span
-                        style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:40px;line-height:1;color:rgba(var(--ink-rgb),.28);">04</span>
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:var(--ink);border:1px solid rgba(var(--ink-rgb),.22);padding:7px 13px;border-radius:999px;white-space:nowrap;">LOCAL
-                        MARKETPLACE</span>
-                      <span
-                        style="display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:#fff;background:#B85520;padding:7px 13px;border-radius:999px;white-space:nowrap;"><span
-                          style="width:6px;height:6px;border-radius:50%;background:#fff;animation:pulse 2.4s ease-in-out infinite;"></span>ONGOING</span>
-                    </div>
-                    <h3
-                      style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(40px,5.2vw,88px);line-height:.86;letter-spacing:-.02em;margin:0 0 min(10px,1.5vh);color:var(--ink);text-transform:uppercase;">
-                      Localty</h3>
-                    <p
-                      style="font-size:min(15px,2.75vh);line-height:1.55;color:rgba(var(--ink-rgb),.72);margin:0 0 min(12px,1.8vh);max-width:480px;text-wrap:pretty;font-weight:500;">
-                      Neighbourhood ordering for small shops, with no commission</p>
-                    <p
-                      style="font-size:min(14px,2.5vh);line-height:1.55;color:rgba(var(--ink-rgb),.62);margin:0 0 min(18px,2.1vh);max-width:480px;text-wrap:pretty;">
-                      Lets local restaurants, home kitchens and kirana shops take online orders without giving up a big
-                      cut. Each shop runs its own delivery team, and customers follow orders live on a map.</p>
-                    <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:min(18px,2.1vh);">
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.7);border:1px solid rgba(var(--ink-rgb),.16);padding:7px 12px;border-radius:999px;white-space:nowrap;">NEXT.JS</span>
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.7);border:1px solid rgba(var(--ink-rgb),.16);padding:7px 12px;border-radius:999px;white-space:nowrap;">NODE.JS</span>
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.7);border:1px solid rgba(var(--ink-rgb),.16);padding:7px 12px;border-radius:999px;white-space:nowrap;">SUPABASE</span>
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.7);border:1px solid rgba(var(--ink-rgb),.16);padding:7px 12px;border-radius:999px;white-space:nowrap;">FULL-STACK</span>
-                    </div>
-                    <a href="https://www.localty.in/" target="_blank" rel="noopener noreferrer"
-                      style="display:inline-flex;align-items:center;gap:min(10px,1.5vh);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;color:#fff;background:#F2661C;padding:14px 24px;border-radius:999px;white-space:nowrap;transition:transform .3s ease, background .3s ease;"
-                      data-cta="codesafe">VISIT LOCALTY.IN <span
-                        style="font-size:13px;">&#8599;</span></a>
-                  </div>
-                </div>
-              </article>
-            </sc-if>
-
-<!-- Web 5: Precare AI -->
-            <sc-if value="{{ showProject4 }}" hint-placeholder-val="{{ false }}">
-              <article id="precare" style="">
-                <div data-pcard="1"
-                  style="width:100%;max-width:1560px;overflow:hidden;box-sizing:border-box;margin:0 auto;background-color:var(--surface);background-image:radial-gradient(rgba(26,17,8,.055) 1px, transparent 1px),radial-gradient(120% 90% at 100% 0%, rgba(242,102,28,.10) 0%, rgba(242,102,28,0) 55%),linear-gradient(180deg, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 34%);background-size:22px 22px, 100% 100%, 100% 100%;background-position:0 0, 0 0, 0 0;border:1px solid rgba(var(--ink-rgb),.12);border-radius:clamp(20px,2.4vw,38px);box-shadow:0 40px 90px rgba(60,18,0,.14);padding:clamp(16px,2.6vh,48px) clamp(20px,2.4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(16px,2.2vw,44px);align-items:center;align-content:center;">
-                <div style="display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;justify-content:center;">
-                  <!-- Precare AI cover — app showcase -->
-                  <div style="position:relative;width:100%;max-width:calc(min(44svh,450px) * 1024 / 576);margin:0 auto;">
-                    <div aria-hidden="true"
-                      style="position:absolute;inset:clamp(-14px,-1.6vw,-8px);border-radius:clamp(16px,2.2vw,26px);background:radial-gradient(85% 75% at 50% 20%, rgba(242,102,28,.18) 0%, rgba(200,120,230,.12) 45%, rgba(242,102,28,0) 70%);"></div>
-                    <div data-cover="precare"
-                      style="position:relative;width:100%;box-sizing:border-box;overflow:hidden;border:1px solid rgba(var(--ink-rgb),.12);border-radius:clamp(10px,1.4vw,18px);background:#FFFFFF;box-shadow:0 34px 72px rgba(var(--ink-rgb),.22);transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s ease;">
-                      <img src="images/precare-cover.jpeg" alt="PreCare AI — Smarter Care for a Healthier Tomorrow"
-                        style="width:100%;display:block;border-radius:inherit;" />
-                    </div>
-                  </div>
-                </div>
-                  <div
-                    style="min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;display:flex;flex-direction:column;justify-content:center;">
-                    <div style="display:flex;align-items:center;gap:min(12px,1.7vh);margin-bottom:min(16px,2.1vh);">
-                      <span
-                        style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:40px;line-height:1;color:rgba(var(--ink-rgb),.28);">05</span>
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:var(--ink);border:1px solid rgba(var(--ink-rgb),.22);padding:7px 13px;border-radius:999px;white-space:nowrap;">AI
-                        PREGNANCY COMPANION &middot; WEB APP</span>
-                    </div>
-                    <h3
-                      style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(40px,5.2vw,88px);line-height:.86;letter-spacing:-.02em;margin:0 0 min(10px,1.5vh);color:var(--ink);text-transform:uppercase;">
-                      Precare AI</h3>
-                    <p
-                      style="font-size:min(15px,2.75vh);line-height:1.55;color:rgba(var(--ink-rgb),.72);margin:0 0 min(12px,1.8vh);max-width:460px;text-wrap:pretty;font-weight:500;">
-                      AI agent that reads pregnancy lab reports and connects patients to care</p>
-                    <p
-                      style="font-size:min(14px,2.5vh);line-height:1.55;color:rgba(var(--ink-rgb),.62);margin:0 0 min(18px,2.1vh);max-width:460px;text-wrap:pretty;">
-                      Upload a lab report &mdash; the AI explains results in plain language, gives a risk verdict, and
-                      finds nearby clinics with priority booking.</p>
-                    <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:min(14px,2.1vh);">
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.7);border:1px solid rgba(var(--ink-rgb),.16);padding:7px 12px;border-radius:999px;white-space:nowrap;">AI
-                        AGENT</span>
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.7);border:1px solid rgba(var(--ink-rgb),.16);padding:7px 12px;border-radius:999px;white-space:nowrap;">OCR
-                        + LLM</span>
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.7);border:1px solid rgba(var(--ink-rgb),.16);padding:7px 12px;border-radius:999px;white-space:nowrap;">WEB
-                        APP</span>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </sc-if>
+              </div>
+            </div>
           </div>
         </section>
 
-        <!-- ================= FEATURED WORK (tab navigation) ================= -->
+        <!-- ================= MOBILE APPS (phone fan) ================= -->
         <section id="work-apps" style="background:var(--surface);">
           <!-- Section header -->
           <div
@@ -2693,247 +2935,117 @@
               Native &amp; AI-powered mobile products</p>
           </div>
 
-          <!-- Project tabs + nav arrows -->
-          <div
-            style="padding:0 var(--work-head-px) clamp(16px,2vw,28px);display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-            <button type="button" onClick="{{ prevApp }}"
-              style="width:38px;height:38px;border-radius:50%;border:1px solid rgba(var(--ink-rgb),.22);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink);transition:background .2s ease,transform .2s ease;flex:none;"
-              data-nav-arrow="1">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="15 18 9 12 15 6" />
-              </svg>
-            </button>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" onClick="{{ goApp0 }}"
-                style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;padding:8px 16px;border-radius:999px;border:1px solid rgba(var(--ink-rgb),.22);cursor:pointer;white-space:nowrap;transition:all .2s ease;background:{{ appTabBg0 }};color:{{ appTabFg0 }};">
-                01 Proteinix
-              </button>
-              <button type="button" onClick="{{ goApp1 }}"
-                style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;padding:8px 16px;border-radius:999px;border:1px solid rgba(var(--ink-rgb),.22);cursor:pointer;white-space:nowrap;transition:all .2s ease;background:{{ appTabBg1 }};color:{{ appTabFg1 }};">
-                02 EV Companion
-              </button>
-            </div>
-            <button type="button" onClick="{{ nextApp }}"
-              style="width:38px;height:38px;border-radius:50%;border:1px solid rgba(var(--ink-rgb),.22);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink);transition:background .2s ease,transform .2s ease;flex:none;"
-              data-nav-arrow="1">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
-            </button>
-          </div>
-
-          <!-- Project cards (shown/hidden by activeApp state) -->
-          <div style="padding:0 var(--work-head-px) clamp(26px,3vw,54px);">
+          <div class="mf">
 
             <!-- App 1: Proteinix -->
-            <sc-if value="{{ showApp0 }}" hint-placeholder-val="{{ true }}">
-              <article id="proteinix" style="">
-                <div data-pcard="1"
-                  style="width:100%;max-width:1560px;overflow:hidden;box-sizing:border-box;margin:0 auto;background-color:var(--surface);background-image:radial-gradient(rgba(26,17,8,.055) 1px, transparent 1px),radial-gradient(120% 90% at 100% 0%, rgba(242,102,28,.10) 0%, rgba(242,102,28,0) 55%),linear-gradient(180deg, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 34%);background-size:22px 22px, 100% 100%, 100% 100%;background-position:0 0, 0 0, 0 0;border:1px solid rgba(var(--ink-rgb),.12);border-radius:clamp(20px,2.4vw,38px);box-shadow:0 40px 90px rgba(60,18,0,.14);padding:clamp(16px,2.6vh,48px) clamp(20px,2.4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(16px,2.2vw,44px);align-items:center;align-content:center;">
-                  <div
-                    style="min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;display:flex;flex-direction:column;justify-content:center;">
-                    <div
-                      style="display:flex;align-items:center;gap:min(12px,1.7vh);margin-bottom:min(16px,2.1vh);flex-wrap:wrap;">
-                      <span
-                        style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:40px;line-height:1;color:rgba(var(--ink-rgb),.28);">01</span>
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:var(--ink);border:1px solid rgba(var(--ink-rgb),.22);padding:7px 13px;border-radius:999px;white-space:nowrap;">AI
-                        NUTRITION &amp; FITNESS APP</span>
-                      <span
-                        style="display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:#fff;background:#B85520;padding:7px 13px;border-radius:999px;white-space:nowrap;"><span
-                          style="width:6px;height:6px;border-radius:50%;background:#fff;animation:pulse 2.4s ease-in-out infinite;"></span>ONGOING</span>
-                      <a href="https://proteinix.vercel.app/" target="_blank" rel="noopener noreferrer"
-                        title="Proteinix Waitlist"
-                        style="display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.12em;color:#fff;background:#C93E07;padding:7px 14px;border-radius:999px;text-decoration:none;font-weight:600;white-space:nowrap;transition:background .2s ease;"
-                        data-cta="waitlist">
-                        JOIN WAITLIST &#8599;
-                      </a>
-                    </div>
-                    <h3
-                      style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(40px,5.2vw,88px);line-height:.86;letter-spacing:-.02em;margin:0 0 min(14px,2.1vh);color:var(--ink);text-transform:uppercase;">
-                      Proteinix</h3>
-                    <p
-                      style="font-size:min(15px,2.75vh);line-height:1.55;color:rgba(var(--ink-rgb),.72);margin:0 0 min(22px,2.1vh);max-width:460px;text-wrap:pretty;font-weight:500;">
-                      AI-powered nutrition and fitness platform</p>
-                    <p
-                      style="font-size:min(14px,2.5vh);line-height:1.55;color:rgba(var(--ink-rgb),.62);margin:0 0 min(18px,2.1vh);max-width:460px;text-wrap:pretty;">
-                      A fitness application that helps users track nutrition, protein, calories and health metrics. Log
-                      a meal by photo, voice or text &mdash; AI estimates calories and macros, then coaches the day
-                      around four goals.</p>
-                    <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:min(14px,2.1vh);">
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.7);border:1px solid rgba(var(--ink-rgb),.16);padding:7px 12px;border-radius:999px;white-space:nowrap;">AI</span>
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.7);border:1px solid rgba(var(--ink-rgb),.16);padding:7px 12px;border-radius:999px;white-space:nowrap;">MOBILE</span>
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.7);border:1px solid rgba(var(--ink-rgb),.16);padding:7px 12px;border-radius:999px;white-space:nowrap;">BACKEND</span>
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.7);border:1px solid rgba(var(--ink-rgb),.16);padding:7px 12px;border-radius:999px;white-space:nowrap;">DATABASE</span>
-                    </div>
-                    <ul style="list-style:none;padding:0;margin:0 0 min(18px,2.1vh);display:grid;gap:7px;">
-                      <li
-                        style="display:flex;gap:11px;align-items:baseline;font-size:13px;color:rgba(var(--ink-rgb),.72);">
-                        <span style="width:5px;height:5px;background:var(--ink);flex:none;border-radius:50%;"></span>AI
-                        meal logging from photo, voice or text
-                      </li>
-                      <li
-                        style="display:flex;gap:11px;align-items:baseline;font-size:13px;color:rgba(var(--ink-rgb),.72);">
-                        <span
-                          style="width:5px;height:5px;background:var(--ink);flex:none;border-radius:50%;"></span>Bloom-ring
-                        dashboard for steps, macros, water and sleep
-                      </li>
-                      <li
-                        style="display:flex;gap:11px;align-items:baseline;font-size:13px;color:rgba(var(--ink-rgb),.72);">
-                        <span
-                          style="width:5px;height:5px;background:var(--ink);flex:none;border-radius:50%;"></span>Offline-first
-                        logging with background sync
-                      </li>
-                    </ul>
-                    <div style="display:flex;align-items:center;gap:12px;margin-top:min(8px,1vh);flex-wrap:wrap;">
-                      <a href="https://proteinix.vercel.app/" target="_blank" rel="noopener noreferrer"
-                        style="display:inline-flex;align-items:center;gap:8px;background:#C93E07;color:#fff;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;font-weight:600;padding:10px 20px;border-radius:999px;text-transform:uppercase;text-decoration:none;transition:all .2s ease;box-shadow:0 8px 24px rgba(201,62,7,.28);"
-                        data-cta="case-study">
-                        <span>View Case Study</span>
-                        <span>&#8599;</span>
-                      </a>
-                    </div>
-                  </div>
-                  <div style="display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;">
-                    <div style="position:relative;width:100%;height:min(76svh,860px);overflow:hidden;">
-                      <div onClick="{{ openProteinix }}"
-                        style="position:absolute;left:50%;top:50%;box-sizing:content-box;height:calc(100% - 2 * clamp(4px,.6vw,6px) - 2px);aspect-ratio:740/1600;cursor:zoom-in;border:1px solid rgba(var(--ink-rgb),.14);border-radius:clamp(14px,2.2vw,26px);background:#0A0B0D;padding:clamp(4px,.6vw,6px);box-shadow:0 30px 64px rgba(var(--ink-rgb),.22);transition:transform .6s cubic-bezier(.3,.72,.2,1),opacity .6s ease;transform:translate({{ pX0 }},{{ pY0 }}) scale({{ pS0 }});opacity:{{ pO0 }};z-index:{{ pZ0 }};">
-                        <img src="images/proteinix-home.png" alt="Proteinix home dashboard"
-                          style="width:100%;height:100%;object-fit:cover;border-radius:clamp(10px,1.7vw,21px);display:block;" />
-                      </div>
-                      <div onClick="{{ openProteinix }}"
-                        style="position:absolute;left:50%;top:50%;box-sizing:content-box;height:calc(100% - 2 * clamp(4px,.6vw,6px) - 2px);aspect-ratio:740/1600;cursor:zoom-in;border:1px solid rgba(var(--ink-rgb),.14);border-radius:clamp(14px,2.2vw,26px);background:#0A0B0D;padding:clamp(4px,.6vw,6px);box-shadow:0 30px 64px rgba(var(--ink-rgb),.22);transition:transform .6s cubic-bezier(.3,.72,.2,1),opacity .6s ease;transform:translate({{ pX1 }},{{ pY1 }}) scale({{ pS1 }});opacity:{{ pO1 }};z-index:{{ pZ1 }};">
-                        <img src="images/proteinix-nutrition.png" alt="Proteinix nutrition screen"
-                          style="width:100%;height:100%;object-fit:cover;border-radius:clamp(10px,1.7vw,21px);display:block;" />
-                      </div>
-                      <div onClick="{{ openProteinix }}"
-                        style="position:absolute;left:50%;top:50%;box-sizing:content-box;height:calc(100% - 2 * clamp(4px,.6vw,6px) - 2px);aspect-ratio:740/1600;cursor:zoom-in;border:1px solid rgba(var(--ink-rgb),.14);border-radius:clamp(14px,2.2vw,26px);background:#0A0B0D;padding:clamp(4px,.6vw,6px);box-shadow:0 30px 64px rgba(var(--ink-rgb),.22);transition:transform .6s cubic-bezier(.3,.72,.2,1),opacity .6s ease;transform:translate({{ pX2 }},{{ pY2 }}) scale({{ pS2 }});opacity:{{ pO2 }};z-index:{{ pZ2 }};">
-                        <img src="images/proteinix-weekly.png" alt="Proteinix weekly overview"
-                          style="width:100%;height:100%;object-fit:cover;border-radius:clamp(10px,1.7vw,21px);display:block;" />
-                      </div>
-                      <div onClick="{{ openProteinix }}"
-                        style="position:absolute;left:50%;top:50%;box-sizing:content-box;height:calc(100% - 2 * clamp(4px,.6vw,6px) - 2px);aspect-ratio:740/1600;cursor:zoom-in;border:1px solid rgba(var(--ink-rgb),.14);border-radius:clamp(14px,2.2vw,26px);background:#0A0B0D;padding:clamp(4px,.6vw,6px);box-shadow:0 30px 64px rgba(var(--ink-rgb),.22);transition:transform .6s cubic-bezier(.3,.72,.2,1),opacity .6s ease;transform:translate({{ pX3 }},{{ pY3 }}) scale({{ pS3 }});opacity:{{ pO3 }};z-index:{{ pZ3 }};">
-                        <img src="images/proteinix-analyze.png" alt="Proteinix AI meal analysis screen"
-                          style="width:100%;height:100%;object-fit:cover;border-radius:clamp(10px,1.7vw,21px);display:block;" />
-                      </div>
-                      <div onClick="{{ openProteinix }}"
-                        style="position:absolute;left:50%;top:50%;box-sizing:content-box;height:calc(100% - 2 * clamp(4px,.6vw,6px) - 2px);aspect-ratio:740/1600;cursor:zoom-in;border:1px solid rgba(var(--ink-rgb),.14);border-radius:clamp(14px,2.2vw,26px);background:#0A0B0D;padding:clamp(4px,.6vw,6px);box-shadow:0 30px 64px rgba(var(--ink-rgb),.22);transition:transform .6s cubic-bezier(.3,.72,.2,1),opacity .6s ease;transform:translate({{ pX4 }},{{ pY4 }}) scale({{ pS4 }});opacity:{{ pO4 }};z-index:{{ pZ4 }};">
-                        <img src="images/proteinix-coach.png" alt="Proteinix AI coach screen"
-                          style="width:100%;height:100%;object-fit:cover;border-radius:clamp(10px,1.7vw,21px);display:block;" />
-                      </div>
-                    </div>
-                    <div style="display:flex;gap:7px;align-items:center;">
-                      <span
-                        style="width:26px;height:3px;border-radius:2px;background:var(--ink);transition:opacity .5s ease;opacity:{{ pDot0 }};"></span>
-                      <span
-                        style="width:26px;height:3px;border-radius:2px;background:var(--ink);transition:opacity .5s ease;opacity:{{ pDot1 }};"></span>
-                      <span
-                        style="width:26px;height:3px;border-radius:2px;background:var(--ink);transition:opacity .5s ease;opacity:{{ pDot2 }};"></span>
-                      <span
-                        style="width:26px;height:3px;border-radius:2px;background:var(--ink);transition:opacity .5s ease;opacity:{{ pDot3 }};"></span>
-                      <span
-                        style="width:26px;height:3px;border-radius:2px;background:var(--ink);transition:opacity .5s ease;opacity:{{ pDot4 }};"></span>
-                    </div>
-                  </div>
+            <div class="mf-row" id="proteinix">
+              <div class="mf-txt">
+                <div class="ws-meta">
+                  <span class="ws-num">01 / 03</span>
+                  <span class="ws-chip">Health and nutrition &middot; Android</span>
+                  <span class="ws-badge" style="background:#B85520;">In development</span>
                 </div>
-              </article>
-            </sc-if>
+                <h3 class="ws-title">Proteinix</h3>
+                <p class="ws-lede">A nutrition app that checks its own database of about 22,500 foods first, and asks AI only about what it doesn't know.</p>
+                <ul class="ws-points">
+                  <li><b>Problem</b> Logging meals is slow, sending every entry to AI adds delay and cost, and battery managers can break background step and sleep tracking.</li>
+                  <li><b>Logging</b> Food by search, barcode, photo, voice or text, with calories, protein, water, steps and sleep in one place.</li>
+                  <li><b>Food database</b> Built from USDA and Open Food Facts data and checked before any AI call.</li>
+                  <li><b>AI coach</b> Powered by Gemini, with usage limits enforced on the server.</li>
+                  <li><b>Backend</b> Supabase with Row Level Security and Edge Functions.</li>
+                  <li><b>Next</b> Free and Pro plans with Razorpay subscriptions are built, not yet live. Running on test phones ahead of the Play Store.</li>
+                </ul>
+                <div class="ws-kpis">
+                  <div><b>~22,500</b><span>Foods in the database, up from 94</span></div>
+                  <div><b>10,223</b><span>Indian packaged products by barcode</span></div>
+                </div>
+                <p class="ws-role"><span>Role</span> Co-founder and full-stack developer <span>&middot;</span> <i class="ws-date">Sep 2026 &ndash; present</i></p>
+                <div class="ws-tags"><span>Flutter</span><span>Dart</span><span>Riverpod</span><span>Hive</span><span>Kotlin</span><span>Supabase</span><span>Gemini</span><span>Health Connect</span><span>Razorpay</span></div>
+                <div class="ws-ctas">
+                  <button type="button" class="ws-cta" onClick="{{ openDemo }}">&#9654; Watch the demo</button>
+                  <a class="ws-cta ws-ghost" href="https://proteinix.vercel.app/" target="_blank" rel="noopener noreferrer">Join waitlist &#8599;</a>
+                </div>
+              </div>
+              <button type="button" class="mf-fan" onClick="{{ openDemo }}" aria-label="Watch the Proteinix demo video">
+                <span class="mf-phone mf-p1"><img src="images/proteinix-analyze.png" alt="Proteinix AI meal analysis" loading="lazy" /></span>
+                <span class="mf-phone mf-p2"><video class="mf-video" src="videos/proteinix-loop.mp4" poster="videos/proteinix-poster.jpg" muted="true" loop="true" playsInline="true" preload="none" data-inview-play="1" aria-hidden="true"></video></span>
+                <span class="mf-phone mf-p3"><img src="images/proteinix-coach.png" alt="Proteinix AI coach" loading="lazy" /></span>
+                <span class="mf-hint">&#9654; Watch demo &middot; 3:29</span>
+              </button>
+            </div>
 
             <!-- App 2: EV Companion -->
-            <sc-if value="{{ showApp1 }}" hint-placeholder-val="{{ false }}">
-              <article id="evcompanion" style="">
-                <div data-pcard="1"
-                  style="width:100%;max-width:1560px;overflow:hidden;box-sizing:border-box;margin:0 auto;background-color:var(--surface);background-image:radial-gradient(rgba(26,17,8,.055) 1px, transparent 1px),radial-gradient(120% 90% at 100% 0%, rgba(242,102,28,.10) 0%, rgba(242,102,28,0) 55%),linear-gradient(180deg, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 34%);background-size:22px 22px, 100% 100%, 100% 100%;background-position:0 0, 0 0, 0 0;border:1px solid rgba(var(--ink-rgb),.12);border-radius:clamp(20px,2.4vw,38px);box-shadow:0 40px 90px rgba(60,18,0,.14);padding:clamp(16px,2.6vh,48px) clamp(20px,2.4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(16px,2.2vw,44px);align-items:center;align-content:center;">
-                  <div
-                    style="min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;display:flex;flex-direction:column;justify-content:center;">
-                    <div
-                      style="display:flex;align-items:center;gap:min(12px,1.7vh);margin-bottom:min(16px,2.1vh);flex-wrap:wrap;">
-                      <span
-                        style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:40px;line-height:1;color:rgba(var(--ink-rgb),.28);">02</span>
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:var(--ink);border:1px solid rgba(var(--ink-rgb),.22);padding:7px 13px;border-radius:999px;white-space:nowrap;">EV
-                        OWNERSHIP APP</span>
-                      <span
-                        style="display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:#fff;background:#B85520;padding:7px 13px;border-radius:999px;white-space:nowrap;">ANDROID</span>
-                    </div>
-                    <h3
-                      style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(40px,5.2vw,88px);line-height:.86;letter-spacing:-.02em;margin:0 0 min(14px,2.1vh);color:var(--ink);text-transform:uppercase;">
-                      EV Companion</h3>
-                    <p
-                      style="font-size:min(15px,2.75vh);line-height:1.55;color:rgba(var(--ink-rgb),.72);margin:0 0 min(22px,2.1vh);max-width:460px;text-wrap:pretty;font-weight:500;">
-                      Offline cost and range companion for EV owners</p>
-                    <p
-                      style="font-size:min(14px,2.5vh);line-height:1.55;color:rgba(var(--ink-rgb),.62);margin:0 0 min(18px,2.1vh);max-width:460px;text-wrap:pretty;">
-                      An Android app from Catalyst Core Studios, built with a team of three. It shows what an EV really
-                      costs and how far it can go, using only what the owner enters &mdash; no account, no cloud sync,
-                      no live vehicle data.</p>
-                    <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:min(14px,2.1vh);">
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.7);border:1px solid rgba(var(--ink-rgb),.16);padding:7px 12px;border-radius:999px;white-space:nowrap;">ANDROID</span>
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.7);border:1px solid rgba(var(--ink-rgb),.16);padding:7px 12px;border-radius:999px;white-space:nowrap;">OFFLINE-FIRST</span>
-                      <span
-                        style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.7);border:1px solid rgba(var(--ink-rgb),.16);padding:7px 12px;border-radius:999px;white-space:nowrap;">TEAM OF 3</span>
-                    </div>
-                    <ul style="list-style:none;padding:0;margin:0 0 min(18px,2.1vh);display:grid;gap:7px;">
-                      <li
-                        style="display:flex;gap:11px;align-items:baseline;font-size:13px;color:rgba(var(--ink-rgb),.72);">
-                        <span style="width:5px;height:5px;background:var(--ink);flex:none;border-radius:50%;"></span>13 calculators for charging cost, time, range and trip planning
-                      </li>
-                      <li
-                        style="display:flex;gap:11px;align-items:baseline;font-size:13px;color:rgba(var(--ink-rgb),.72);">
-                        <span style="width:5px;height:5px;background:var(--ink);flex:none;border-radius:50%;"></span>Track charging history, expenses and efficiency on the device
-                      </li>
-                      <li
-                        style="display:flex;gap:11px;align-items:baseline;font-size:13px;color:rgba(var(--ink-rgb),.72);">
-                        <span style="width:5px;height:5px;background:var(--ink);flex:none;border-radius:50%;"></span>Compare running cost against petrol or diesel
-                      </li>
-                    </ul>
-                  </div>
-                  <div style="display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;">
-                    <div style="position:relative;width:100%;height:min(76svh,860px);overflow:hidden;">
-                      <div onClick="{{ openEvCompanion }}"
-                        style="position:absolute;left:50%;top:50%;box-sizing:content-box;height:calc(100% - 2 * clamp(4px,.6vw,6px) - 2px);aspect-ratio:737/1600;cursor:zoom-in;border:1px solid rgba(var(--ink-rgb),.14);border-radius:clamp(14px,2.2vw,26px);background:#0A0B0D;padding:clamp(4px,.6vw,6px);box-shadow:0 30px 64px rgba(var(--ink-rgb),.22);transition:transform .6s cubic-bezier(.3,.72,.2,1),opacity .6s ease;transform:translate({{ eX0 }},{{ eY0 }}) scale({{ eS0 }});opacity:{{ eO0 }};z-index:{{ eZ0 }};">
-                        <img src="images/evcompanion-home.png" alt="EV Companion home dashboard"
-                          style="width:100%;height:100%;object-fit:cover;border-radius:clamp(10px,1.7vw,21px);display:block;" />
-                      </div>
-                      <div onClick="{{ openEvCompanion }}"
-                        style="position:absolute;left:50%;top:50%;box-sizing:content-box;height:calc(100% - 2 * clamp(4px,.6vw,6px) - 2px);aspect-ratio:737/1600;cursor:zoom-in;border:1px solid rgba(var(--ink-rgb),.14);border-radius:clamp(14px,2.2vw,26px);background:#0A0B0D;padding:clamp(4px,.6vw,6px);box-shadow:0 30px 64px rgba(var(--ink-rgb),.22);transition:transform .6s cubic-bezier(.3,.72,.2,1),opacity .6s ease;transform:translate({{ eX1 }},{{ eY1 }}) scale({{ eS1 }});opacity:{{ eO1 }};z-index:{{ eZ1 }};">
-                        <img src="images/evcompanion-calculate.png" alt="EV Companion calculators"
-                          style="width:100%;height:100%;object-fit:cover;border-radius:clamp(10px,1.7vw,21px);display:block;" />
-                      </div>
-                      <div onClick="{{ openEvCompanion }}"
-                        style="position:absolute;left:50%;top:50%;box-sizing:content-box;height:calc(100% - 2 * clamp(4px,.6vw,6px) - 2px);aspect-ratio:737/1600;cursor:zoom-in;border:1px solid rgba(var(--ink-rgb),.14);border-radius:clamp(14px,2.2vw,26px);background:#0A0B0D;padding:clamp(4px,.6vw,6px);box-shadow:0 30px 64px rgba(var(--ink-rgb),.22);transition:transform .6s cubic-bezier(.3,.72,.2,1),opacity .6s ease;transform:translate({{ eX2 }},{{ eY2 }}) scale({{ eS2 }});opacity:{{ eO2 }};z-index:{{ eZ2 }};">
-                        <img src="images/evcompanion-track.png" alt="EV Companion tracking"
-                          style="width:100%;height:100%;object-fit:cover;border-radius:clamp(10px,1.7vw,21px);display:block;" />
-                      </div>
-                      <div onClick="{{ openEvCompanion }}"
-                        style="position:absolute;left:50%;top:50%;box-sizing:content-box;height:calc(100% - 2 * clamp(4px,.6vw,6px) - 2px);aspect-ratio:737/1600;cursor:zoom-in;border:1px solid rgba(var(--ink-rgb),.14);border-radius:clamp(14px,2.2vw,26px);background:#0A0B0D;padding:clamp(4px,.6vw,6px);box-shadow:0 30px 64px rgba(var(--ink-rgb),.22);transition:transform .6s cubic-bezier(.3,.72,.2,1),opacity .6s ease;transform:translate({{ eX3 }},{{ eY3 }}) scale({{ eS3 }});opacity:{{ eO3 }};z-index:{{ eZ3 }};">
-                        <img src="images/evcompanion-compare.png" alt="EV Companion EV vs petrol comparison"
-                          style="width:100%;height:100%;object-fit:cover;border-radius:clamp(10px,1.7vw,21px);display:block;" />
-                      </div>
-
-                    </div>
-                    <div style="display:flex;gap:7px;align-items:center;">
-                      <span
-                        style="width:26px;height:3px;border-radius:2px;background:var(--ink);transition:opacity .5s ease;opacity:{{ eDot0 }};"></span>
-                      <span
-                        style="width:26px;height:3px;border-radius:2px;background:var(--ink);transition:opacity .5s ease;opacity:{{ eDot1 }};"></span>
-                      <span
-                        style="width:26px;height:3px;border-radius:2px;background:var(--ink);transition:opacity .5s ease;opacity:{{ eDot2 }};"></span>
-                      <span
-                        style="width:26px;height:3px;border-radius:2px;background:var(--ink);transition:opacity .5s ease;opacity:{{ eDot3 }};"></span>
-                    </div>
-                  </div>
+            <div class="mf-row mf-rev" id="evcompanion">
+              <div class="mf-txt">
+                <div class="ws-meta">
+                  <span class="ws-num">02 / 03</span>
+                  <span class="ws-chip">EV tools &middot; Android</span>
+                  <span class="ws-badge" style="background:#B85520;">In development</span>
                 </div>
-              </article>
-            </sc-if>
+                <h3 class="ws-title">EV Companion</h3>
+                <p class="ws-lede">An offline-first EV app for Catalyst Core Studios. I built its calculators, comparison, profile and first-run setup.</p>
+                <ul class="ws-points">
+                  <li><b>Problem</b> EV owners need charging cost, range, running cost and a petrol or diesel comparison for their own vehicle and tariff, without a connection.</li>
+                  <li><b>Calculators</b> The calculation layer and 11 calculator screens in the Calculate hub, with Charging Cost results saved.</li>
+                  <li><b>Compare</b> EV against petrol or diesel, with values you can edit.</li>
+                  <li><b>Setup</b> Splash screen, four-step onboarding that saves the user's setup, vehicle add, edit and delete, and profile settings for vehicle, tariff, currency and units.</li>
+                  <li><b>Tests</b> Unit tests for the profile and onboarding flows.</li>
+                  <li><b>Team</b> A product owner and a second developer, who owns tracking and storage. Working towards v1.</li>
+                </ul>
+                <div class="ws-kpis">
+                  <div><b>11</b><span>Calculator screens</span></div>
+                  <div><b>110</b><span>Unit tests passing in the project</span></div>
+                </div>
+                <p class="ws-role"><span>Role</span> Android developer, team of 3 <span>&middot;</span> <i class="ws-date">Oct&ndash;Nov 2026</i></p>
+                <div class="ws-tags"><span>Kotlin</span><span>Jetpack Compose</span><span>Material 3</span><span>Navigation Compose</span><span>Hilt</span><span>Room</span><span>DataStore</span><span>Coroutines + StateFlow</span><span>JUnit</span></div>
+                <div class="ws-ctas">
+                  <button type="button" class="ws-cta" onClick="{{ openEvCompanion }}">View all screens</button>
+                </div>
+              </div>
+              <button type="button" class="mf-fan" onClick="{{ openEvCompanion }}" aria-label="View all EV Companion screens">
+                <span class="mf-phone mf-p1"><img src="images/evcompanion-calculate.png" alt="EV Companion Calculate hub" loading="lazy" /></span>
+                <span class="mf-phone mf-p2"><img src="images/evcompanion-home.png" alt="EV Companion home" loading="lazy" /></span>
+                <span class="mf-phone mf-p3"><img src="images/evcompanion-compare.png" alt="EV Companion EV vs fuel comparison" loading="lazy" /></span>
+                <span class="mf-hint">4 screens &#8599;</span>
+              </button>
+            </div>
+
+            <!-- App 3: DocFlow -->
+            <div class="mf-row" id="docflow">
+              <div class="mf-txt">
+                <div class="ws-meta">
+                  <span class="ws-num">03 / 03</span>
+                  <span class="ws-chip">Document tools &middot; Android</span>
+                  <span class="ws-badge" style="background:#B85520;">Ongoing</span>
+                </div>
+                <h3 class="ws-title">DocFlow</h3>
+                <p class="ws-lede">An offline Android app that converts, reads, edits and scans PDF, Word and PowerPoint files, often without opening it, and never uploads a file.</p>
+                <ul class="ws-points">
+                  <li><b>Problem</b> Converting on a phone means a separate app, hunting for the file and sitting through ads, and many converters upload private documents.</li>
+                  <li><b>Popup converter</b> Share a file or select text in any app and a small panel offers the right tools. Also on a Quick Settings tile and home-screen shortcuts.</li>
+                  <li><b>14 offline tools</b> Merge, split, compress, AES-256 lock and unlock, rotate, and conversions between PDF, images, text, Word and PowerPoint.</li>
+                  <li><b>Viewer and editor</b> Opens PDF, Word, PowerPoint, images and text. Sign, annotate and rearrange PDFs, and edit text in place in real .docx and .pptx files.</li>
+                  <li><b>Scanner</b> Camera scanning with edge detection or gallery photos, exported to PDF or Word.</li>
+                  <li><b>Next</b> Ongoing. The Play Store build is ready, not yet published.</li>
+                </ul>
+                <div class="ws-kpis">
+                  <div><b>0</b><span>Internet permissions</span></div>
+                  <div><b>16/16</b><span>On-device checks passing</span></div>
+                </div>
+                <p class="ws-role"><span>Type</span> Own product <span>&middot;</span> <i class="ws-date">24&ndash;29 Nov 2026, 6 days</i></p>
+                <div class="ws-tags"><span>Kotlin</span><span>Jetpack Compose</span><span>Material 3</span><span>PdfBox-Android</span><span>ML Kit Document Scanner</span><span>Custom OOXML reader/writer</span><span>Haze</span><span>R8</span></div>
+                <div class="ws-ctas">
+                  <button type="button" class="ws-cta" onClick="{{ openDocflow }}">View screens</button>
+                </div>
+              </div>
+              <button type="button" class="mf-fan" onClick="{{ openDocflow }}" aria-label="View all DocFlow screens">
+                <span class="mf-phone mf-p1"><img src="images/docflow-slides.webp" alt="DocFlow editing PowerPoint slides" loading="lazy" /></span>
+                <span class="mf-phone mf-p2"><img src="images/docflow-tools.webp" alt="DocFlow tools screen" loading="lazy" /></span>
+                <span class="mf-phone mf-p3"><img src="images/docflow-word.webp" alt="DocFlow reading a Word document" loading="lazy" /></span>
+                <span class="mf-hint">4 screens &#8599;</span>
+              </button>
+            </div>
+
           </div>
         </section>
 
@@ -3444,17 +3556,34 @@
           </div>
         </sc-if>
 
+        <sc-if value="{{ demoOpen }}" hint-placeholder-val="{{ false }}">
+          <div class="demo-modal" onClick="{{ closeDemo }}" role="dialog" aria-modal="true" aria-label="Proteinix demo video">
+            <div class="demo-inner">
+              <div class="demo-head">
+                <div>
+                  <div class="demo-kicker">01 / Mobile app &middot; demo</div>
+                  <h4 class="demo-title">Proteinix</h4>
+                </div>
+                <button type="button" class="demo-close" onClick="{{ closeDemo }}">Close &#10005;</button>
+              </div>
+              <div class="demo-phone" onClick="{{ keepDemoOpen }}">
+                <video id="proteinix-demo-video" src="videos/proteinix-demo.mp4" poster="videos/proteinix-poster.jpg" controls="true" muted="true" playsInline="true" preload="auto"></video>
+              </div>
+              <p class="demo-note">Full walkthrough &middot; 3:29 &middot; recorded on a test phone, no sound</p>
+            </div>
+          </div>
+        </sc-if>
+
       </div>
     </div>
   </x-dc>
   <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { name: '', email: '', type: '', brief: '', budget: '', timeline: '', sent: false, submitting: false, error: null, shot: 0, gallery: null, designX: '0px', designProgress: 0, activeProject: 0, activeApp: 0 };
+  state = { name: '', email: '', type: '', brief: '', budget: '', timeline: '', sent: false, submitting: false, error: null, gallery: null, designX: '0px', designProgress: 0, activeProject: 0, demoOpen: false };
 
   constructor(props) {
     super(props);
     this.capScroll = React.createRef();
-    this.projStage = React.createRef();
   }
 
   startDesignRail() {
@@ -3474,35 +3603,83 @@ class Component extends DCLogic {
     update();
   }
 
-  equalizeWorkCards() {
-    const run = () => {
-      ['#work', '#work-apps'].forEach((sel) => {
-        const cards = Array.from(document.querySelectorAll(sel + ' article > div'));
-        if (!cards.length) return;
-        if (window.innerWidth <= 880) { cards.forEach((c) => { c.style.height = ''; }); return; }
-        cards.forEach((c) => { c.style.height = ''; });
-        const tallest = Math.max(...cards.map((c) => c.offsetHeight));
-        cards.forEach((c) => { c.style.height = tallest + 'px'; });
+  setupStory() {
+    // Web applications: highlight the step crossing the middle of the viewport
+    const steps = Array.from(document.querySelectorAll('#work [data-ws-step]'));
+    if (!steps.length || !('IntersectionObserver' in window)) return;
+    this.storyIO = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const i = Number(e.target.dataset.wsStep);
+        if (i !== this.state.activeProject) this.setState({ activeProject: i });
       });
-    };
-    run();
-    this.equalizeTimer = setInterval(run, 600);
-    window.addEventListener('resize', run);
-    this.onEqualize = run;
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    steps.forEach((s) => this.storyIO.observe(s));
+  }
+
+  setupInviewVideos() {
+    // Phone-frame demo loops: play only while on screen, never with reduced motion
+    const vids = Array.from(document.querySelectorAll('video[data-inview-play]'));
+    if (!vids.length || this.reduced || !('IntersectionObserver' in window)) return;
+    this.videoIO = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        const v = e.target;
+        if (e.isIntersecting && !this.state.demoOpen) {
+          v.muted = true;
+          v.play().catch(() => {});
+        } else {
+          v.pause();
+        }
+      });
+    }, { threshold: 0.35 });
+    vids.forEach((v) => this.videoIO.observe(v));
+  }
+
+  openDemo() {
+    document.querySelectorAll('video[data-inview-play]').forEach((v) => v.pause());
+    this.setState({ demoOpen: true }, () => {
+      const v = document.getElementById('proteinix-demo-video');
+      if (!v) return;
+      v.muted = true;
+      v.currentTime = 0;
+      v.play().catch(() => {});
+    });
+  }
+
+  closeDemo() {
+    const v = document.getElementById('proteinix-demo-video');
+    if (v) v.pause();
+    this.setState({ demoOpen: false }, () => {
+      if (this.reduced) return;
+      document.querySelectorAll('video[data-inview-play]').forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < window.innerHeight) el.play().catch(() => {});
+      });
+    });
+  }
+
+  goStory(i) {
+    const step = document.querySelector('#work [data-ws-step="' + i + '"]');
+    if (step) step.scrollIntoView({ behavior: this.reduced ? 'auto' : 'smooth', block: 'center' });
   }
 
   componentDidMount() {
-    this.equalizeWorkCards();
     this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.startMarquee();
     this.startDesignRail();
-    if (!this.reduced) this.shotTimer = setInterval(() => this.setState((s) => ({ shot: s.shot + 1 })), 2000);
-    this.setupSwipe();
+    this.setupStory();
+    this.setupInviewVideos();
+    this.onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      if (this.state.demoOpen) this.closeDemo();
+      else if (this.state.gallery) this.closeGallery();
+    };
+    document.addEventListener('keydown', this.onKey);
     setTimeout(() => this.setupMotion(), 120);
   }
 
   componentDidUpdate() {
-    // no-op: slideProjects removed — projects are now tab-navigated
+    // no-op
   }
 
   setupMotion() {
@@ -3582,68 +3759,10 @@ class Component extends DCLogic {
     });
   }
 
-  setupSwipe() {
-    // Add touch swipe to coverflow containers for mobile
-    const coverflows = document.querySelectorAll('#proteinix, #evcompanion');
-    coverflows.forEach((article) => {
-      const container = article.querySelector('[style*="overflow:hidden"]');
-      if (!container) return;
-      let startX = 0, startY = 0, swiping = false, dx = 0;
-      const onTouchStart = (e) => {
-        const t = e.touches[0];
-        startX = t.clientX;
-        startY = t.clientY;
-        swiping = true;
-        dx = 0;
-        // Pause auto-rotation while swiping
-        clearInterval(this.shotTimer);
-      };
-      const onTouchMove = (e) => {
-        if (!swiping) return;
-        const t = e.touches[0];
-        dx = t.clientX - startX;
-        const dy = Math.abs(t.clientY - startY);
-        // If vertical scroll, abort swipe
-        if (dy > Math.abs(dx) * 1.2 && Math.abs(dx) < 20) { swiping = false; return; }
-        if (Math.abs(dx) > 10) e.preventDefault();
-      };
-      const onTouchEnd = () => {
-        if (!swiping) { this.resumeAutoRotate(); return; }
-        swiping = false;
-        const threshold = 50;
-        if (dx < -threshold) {
-          // Swiped left → next
-          this.setState((s) => ({ shot: s.shot + 1 }));
-        } else if (dx > threshold) {
-          // Swiped right → prev
-          this.setState((s) => ({ shot: s.shot - 1 }));
-        }
-        // Resume auto-rotation after a delay
-        this.resumeAutoRotate();
-      };
-      container.addEventListener('touchstart', onTouchStart, { passive: true });
-      container.addEventListener('touchmove', onTouchMove, { passive: false });
-      container.addEventListener('touchend', onTouchEnd, { passive: true });
-      (this.listeners = this.listeners || []).push(
-        [container, 'touchstart', onTouchStart],
-        [container, 'touchmove', onTouchMove],
-        [container, 'touchend', onTouchEnd]
-      );
-    });
-  }
-
-  resumeAutoRotate() {
-    clearInterval(this.shotTimer);
-    if (!this.reduced) {
-      this.shotTimer = setInterval(() => this.setState((s) => ({ shot: s.shot + 1 })), 3000);
-    }
-  }
-
   componentWillUnmount() {
-    clearInterval(this.shotTimer);
-    cancelAnimationFrame(this.slideRaf);
-    clearInterval(this.equalizeTimer);
-    window.removeEventListener('resize', this.onEqualize);
+    if (this.storyIO) this.storyIO.disconnect();
+    if (this.videoIO) this.videoIO.disconnect();
+    document.removeEventListener('keydown', this.onKey);
     clearInterval(this.designTimer);
     document.removeEventListener('scroll', this.onDesignScroll, { capture: true });
     if (this.onMotionScroll) document.removeEventListener('scroll', this.onMotionScroll, { capture: true });
@@ -3654,7 +3773,7 @@ class Component extends DCLogic {
   }
 
   fitStack() {
-    // no-op: work section is now tab-based, not sticky scroll
+    // no-op
   }
 
   startMarquee() {
@@ -3721,13 +3840,24 @@ class Component extends DCLogic {
         h: '70vh', ar: '737/1600',
         shots: [
           ['images/evcompanion-home.png', 'Home — battery, range and cost per km'],
-          ['images/evcompanion-calculate.png', '13 offline calculators'],
+          ['images/evcompanion-calculate.png', 'Calculate hub — 11 calculators'],
           ['images/evcompanion-track.png', 'Charging, distance and efficiency tracking'],
           ['images/evcompanion-compare.png', 'EV vs petrol savings']
         ]
       },
+      docflow: {
+        kicker: '03 / OFFLINE DOCUMENT APP',
+        title: 'DocFlow',
+        h: '46vh', ar: '5/3',
+        shots: [
+          ['images/docflow-hero.webp', 'Convert, read and edit documents, nothing uploaded'],
+          ['images/docflow-word-feature.webp', 'Word, edited offline'],
+          ['images/docflow-slides-feature.webp', 'PowerPoint, previewed and edited'],
+          ['images/docflow-tools-feature.webp', '14 tools, two taps from any app']
+        ]
+      },
       codesafe: {
-        kicker: '02 / AI SECURITY ANALYSIS',
+        kicker: '04 / AI SECURITY ANALYSIS',
         title: 'CodeSafe',
         h: '46vh', ar: '1600/900',
         shots: [
@@ -3736,111 +3866,49 @@ class Component extends DCLogic {
           ['images/codesafe-3.jpeg', 'Six-agent analysis pipeline'],
           ['images/codesafe-4.jpeg', 'Security scan report']
         ]
-      },
-      precare: {
-        kicker: '05 / AI PREGNANCY COMPANION',
-        title: 'Precare AI',
-        h: '42vh', ar: '1500/730',
-        shots: [
-          ['images/precare-hero.png', 'Landing — read your report in plain language'],
-          ['images/precare-upload.png', 'Upload a pregnancy report'],
-          ['images/precare-analysis.png', 'Risk level & biomarkers'],
-          ['images/precare-doctors.png', 'Nearby clinics, AI-ranked'],
-          ['images/precare-booking.png', 'Priority appointment booked']
-        ]
       }
     };
   }
 
   openGallery(key) {
-    clearInterval(this.shotTimer);
-    cancelAnimationFrame(this.slideRaf);
     this.setState({ gallery: key });
   }
 
   closeGallery() {
     this.setState({ gallery: null });
-    clearInterval(this.shotTimer);
-    cancelAnimationFrame(this.slideRaf);
-    if (!this.reduced) this.shotTimer = setInterval(() => this.setState((s) => ({ shot: s.shot + 1 })), 2000);
-  }
-
-  coverflow(prefix, n, leftX, rightX) {
-    // Support negative shot values from swiping backwards
-    const raw = this.state.shot % n;
-    const active = raw < 0 ? raw + n : raw;
-    const out = {};
-    for (let i = 0; i < n; i++) {
-      const off = (i - active + n) % n;
-      let slot;
-      if (off === 0) slot = { x: '-50%', y: '-50%', s: 1, o: 1, z: 5 };
-      else if (off === 1) slot = { x: rightX, y: '-47%', s: 0.82, o: 0.55, z: 3 };
-      else if (off === n - 1) slot = { x: leftX, y: '-47%', s: 0.82, o: 0.55, z: 3 };
-      else slot = { x: '-50%', y: '-18%', s: 0.6, o: 0.26, z: 2 };
-      out[prefix + 'X' + i] = slot.x;
-      out[prefix + 'Y' + i] = slot.y;
-      out[prefix + 'S' + i] = slot.s;
-      out[prefix + 'O' + i] = slot.o;
-      out[prefix + 'Z' + i] = slot.z;
-      out[prefix + 'Dot' + i] = off === 0 ? 1 : 0.2;
-    }
-    return out;
   }
 
   renderVals() {
     const g = this.galleries()[this.state.gallery];
     const labels = ['AI AGENT', 'RAG / KNOWLEDGE', 'AI SAAS', 'MOBILE APP', 'WEB APP', 'AI INTEGRATION', 'OTHER'];
     const ap = this.state.activeProject;
-    const aa = this.state.activeApp;
-    const N_PROJECTS = 5;
-    const N_APPS = 2;
-    const tabActive = (cur, i) => ({
-      bg: cur === i ? 'var(--ink)' : 'transparent',
-      fg: cur === i ? 'var(--surface)' : 'rgba(var(--ink-rgb),.7)'
-    });
+    const WS_URLS = ['distaura.com', 'happybitess.com', 'localty.in', 'codesafe.co.in'];
+    const story = {};
+    for (let i = 0; i < WS_URLS.length; i++) {
+      story['wsOn' + i] = ap === i ? '1' : '0';
+      story['wsDone' + i] = i <= ap ? '1' : '0';
+      story['wsGo' + i] = () => this.goStory(i);
+    }
     return {
       capScroll: this.capScroll,
-      projStage: this.projStage,
       designX: this.state.designX,
       designProgress: this.state.designProgress,
-      // Web applications tabs
-      showProject0: ap === 0,
-      showProject1: ap === 1,
-      showProject2: ap === 2,
-      showProject3: ap === 3,
-      showProject4: ap === 4,
-      tabBg0: tabActive(ap, 0).bg, tabFg0: tabActive(ap, 0).fg,
-      tabBg1: tabActive(ap, 1).bg, tabFg1: tabActive(ap, 1).fg,
-      tabBg2: tabActive(ap, 2).bg, tabFg2: tabActive(ap, 2).fg,
-      tabBg3: tabActive(ap, 3).bg, tabFg3: tabActive(ap, 3).fg,
-      tabBg4: tabActive(ap, 4).bg, tabFg4: tabActive(ap, 4).fg,
-      prevProject: () => this.setState((s) => ({ activeProject: (s.activeProject - 1 + N_PROJECTS) % N_PROJECTS })),
-      nextProject: () => this.setState((s) => ({ activeProject: (s.activeProject + 1) % N_PROJECTS })),
-      goProject0: () => this.setState({ activeProject: 0 }),
-      goProject1: () => this.setState({ activeProject: 1 }),
-      goProject2: () => this.setState({ activeProject: 2 }),
-      goProject3: () => this.setState({ activeProject: 3 }),
-      goProject4: () => this.setState({ activeProject: 4 }),
-      // Mobile apps tabs
-      showApp0: aa === 0,
-      showApp1: aa === 1,
-      appTabBg0: tabActive(aa, 0).bg, appTabFg0: tabActive(aa, 0).fg,
-      appTabBg1: tabActive(aa, 1).bg, appTabFg1: tabActive(aa, 1).fg,
-      prevApp: () => this.setState((s) => ({ activeApp: (s.activeApp - 1 + N_APPS) % N_APPS })),
-      nextApp: () => this.setState((s) => ({ activeApp: (s.activeApp + 1) % N_APPS })),
-      goApp0: () => this.setState({ activeApp: 0 }),
-      goApp1: () => this.setState({ activeApp: 1 }),
-      ...this.coverflow('p', 5, '-104%', '4%'),
-      ...this.coverflow('e', 4, '-104%', '4%'),
+      // Web applications: sticky scroll story
+      ...story,
+      wsUrl: WS_URLS[ap] || WS_URLS[0],
       galleryOpen: !!g,
       galleryKicker: g ? g.kicker : '',
       galleryTitle: g ? g.title : '',
       galleryShots: g ? g.shots.map(([src, label]) => ({ src, label, h: g.h, ar: g.ar })) : [],
       openProteinix: () => this.openGallery('proteinix'),
       openEvCompanion: () => this.openGallery('evcompanion'),
-      openPrecare: () => this.openGallery('precare'),
+      openDocflow: () => this.openGallery('docflow'),
       openCodesafe: () => this.openGallery('codesafe'),
       closeGallery: () => this.closeGallery(),
+      demoOpen: this.state.demoOpen,
+      openDemo: () => this.openDemo(),
+      closeDemo: () => this.closeDemo(),
+      keepDemoOpen: (e) => e.stopPropagation(),
       sent: this.state.sent,
       notSent: !this.state.sent,
       submitting: this.state.submitting,
