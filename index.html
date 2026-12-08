@@ -505,16 +505,16 @@
           }
 
           /* ── Featured Work ────────────────────────────────────── */
-          :is(#work, #work-apps) {
+          #work {
             padding-bottom: 0 !important;
           }
 
-          :is(#work, #work-apps) h2 {
+          #work h2 {
             font-size: clamp(36px, 11vw, 64px) !important;
           }
 
           /* Section header padding */
-          :is(#work, #work-apps)>div:first-child {
+          #work>div:first-child {
             padding: var(--work-head-py) var(--work-head-px) !important;
             flex-direction: column !important;
             align-items: flex-start !important;
@@ -854,7 +854,7 @@
 
           /* Services: two-column card grid is easier to scan on tablet. */
           #capabilities>div:first-child,
-          :is(#work, #work-apps)>div:first-child,
+          #work>div:first-child,
           #ai-engineering>div:first-child,
           #process>div:first-child,
           #whyme>div:first-child {
@@ -1067,7 +1067,7 @@
 
           /* ---------- SECTION HEADERS ---------- */
           #capabilities>div:first-child,
-          :is(#work, #work-apps)>div:first-child,
+          #work>div:first-child,
           #ai-engineering>div:first-child,
           #process>div:first-child,
           #whyme>div:first-child {
@@ -1081,7 +1081,7 @@
           }
 
           #capabilities h2,
-          :is(#work, #work-apps) h2,
+          #work h2,
           #ai-engineering h2,
           #process h2,
           #whyme h2 {
@@ -1092,7 +1092,7 @@
           }
 
           #capabilities>div:first-child p,
-          :is(#work, #work-apps)>div:first-child p,
+          #work>div:first-child p,
           #ai-engineering>div:first-child p,
           #process>div:first-child p,
           #whyme>div:first-child p {
@@ -1143,11 +1143,11 @@
           }
 
           /* ---------- FEATURED WORK ---------- */
-          :is(#work, #work-apps) {
+          #work {
             padding-bottom: 0 !important;
           }
 
-          :is(#work, #work-apps)>div:first-child {
+          #work>div:first-child {
             padding: var(--work-head-py) var(--work-head-px) 24px !important;
           }
 
@@ -2294,6 +2294,213 @@
           .mf-p3 { transform: translateX(58%) rotate(8deg) scale(.84); }
         }
 
+        /* ---------- My Work tabs ---------- */
+        .work-tabs {
+          max-width: 1560px;
+          margin: 0 auto;
+          padding: 0 var(--work-head-px) clamp(26px, 3.4vw, 54px);
+          box-sizing: border-box;
+          display: flex;
+          gap: 10px;
+          flex-wrap: wrap;
+        }
+
+        .work-tab {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: .12em;
+          text-transform: uppercase;
+          color: var(--ink);
+          background: transparent;
+          border: 1px solid rgba(var(--ink-rgb), .22);
+          padding: 15px 24px;
+          border-radius: 999px;
+          cursor: pointer;
+          white-space: nowrap;
+          transition: background .25s ease, color .25s ease, border-color .25s ease;
+        }
+
+        .work-tab:hover {
+          border-color: var(--ink);
+        }
+
+        .work-tab[aria-selected="true"] {
+          background: var(--ink);
+          border-color: var(--ink);
+          color: var(--surface);
+        }
+
+        .work-tab:focus-visible {
+          outline: 2px solid var(--accent);
+          outline-offset: 3px;
+        }
+
+        .work-tab-count {
+          font-size: 10px;
+          padding: 3px 8px;
+          border-radius: 999px;
+          background: rgba(var(--ink-rgb), .08);
+        }
+
+        .work-tab[aria-selected="true"] .work-tab-count {
+          background: var(--accent);
+          color: #fff;
+        }
+
+        .work-panel[data-on="0"] {
+          display: none;
+        }
+
+        .work-panel[data-on="1"] {
+          animation: panelIn .5s cubic-bezier(.16, 1, .3, 1) both;
+        }
+
+        @keyframes panelIn {
+          from { opacity: 0; transform: translateY(14px); }
+          to { opacity: 1; transform: none; }
+        }
+
+        @media (max-width: 640px) {
+          .work-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 6px;
+          }
+
+          .work-tab {
+            justify-content: center;
+            text-align: center;
+            white-space: normal;
+            font-size: 10px;
+            line-height: 1.3;
+            padding: 12px 8px;
+          }
+
+          .work-tab-count {
+            display: none;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .work-panel[data-on="1"] { animation: none; }
+        }
+
+        /* ---------- Web design showcase ---------- */
+
+
+
+        .wd-panel-intro {
+          max-width: 1560px;
+          margin: 0 auto;
+          padding: clamp(6px, 1vw, 14px) var(--work-head-px) clamp(24px, 3vw, 40px);
+          box-sizing: border-box;
+        }
+
+        .wd-intro {
+          max-width: 610px;
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+        }
+
+        .wd-intro p {
+          margin: 0;
+          font-size: 16px;
+          line-height: 1.6;
+          color: rgba(var(--ink-rgb), .66);
+          text-wrap: pretty;
+        }
+
+        .wd-tools {
+          display: grid;
+          gap: 10px;
+        }
+
+        .wd-group {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 6px;
+        }
+
+        .wd-group b {
+          width: 52px;
+          flex: none;
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 9.5px;
+          font-weight: 500;
+          letter-spacing: .14em;
+          text-transform: uppercase;
+          color: rgba(var(--ink-rgb), .45);
+        }
+
+        .wd-group span,
+        .wd-meta,
+        .wd-soon {
+          font-family: 'JetBrains Mono', monospace;
+          letter-spacing: .12em;
+          text-transform: uppercase;
+        }
+
+        .wd-group span {
+          display: inline-flex;
+          align-items: center;
+          gap: 7px;
+          font-size: 9.5px;
+          color: rgba(var(--ink-rgb), .7);
+          background: var(--card);
+          border: 1px solid rgba(var(--ink-rgb), .12);
+          padding: 7px 12px;
+          border-radius: 999px;
+        }
+
+        .wd-tools img {
+          width: 14px;
+          height: 14px;
+          display: block;
+        }
+
+        .wd-case .ws-step {
+          min-height: 0;
+          justify-content: flex-start;
+        }
+
+        .wd-case .ws-progress {
+          grid-template-columns: repeat(5, 1fr);
+        }
+
+        .wd-case a.ws-browser {
+          display: block;
+          text-decoration: none;
+        }
+
+        .wd-case .ws-stage-inner {
+          justify-content: flex-start;
+          padding-top: 4vh;
+          box-sizing: border-box;
+        }
+
+        .wd-shots {
+          background: none;
+          border: none;
+          box-shadow: none;
+          border-radius: 0;
+          cursor: default;
+        }
+
+        .wd-shots img {
+          border-radius: 12px;
+          margin-bottom: 10px;
+        }
+
+        @media (max-width: 640px) {
+          .wd-group b { width: 100%; }
+        }
+
         /* ---------- phone-frame video + demo player ---------- */
         .mf-video {
           display: block;
@@ -2552,11 +2759,14 @@
                   <span title="Flutter" style="width:31px;height:31px;border-radius:9px;background:#fff;border:1px solid rgba(var(--ink-rgb),.09);display:grid;place-items:center;box-shadow:0 4px 12px rgba(var(--ink-rgb),.06);"><img src="images/tech/flutter.svg" alt="Flutter" width="17" height="17" style="width:17px;height:17px;display:block;" /></span>
                   <span title="React" style="width:31px;height:31px;border-radius:9px;background:#fff;border:1px solid rgba(var(--ink-rgb),.09);display:grid;place-items:center;box-shadow:0 4px 12px rgba(var(--ink-rgb),.06);"><img src="images/tech/react.svg" alt="React" width="17" height="17" style="width:17px;height:17px;display:block;" /></span>
                   <span title="Next.js" style="width:31px;height:31px;border-radius:9px;background:#fff;border:1px solid rgba(var(--ink-rgb),.09);display:grid;place-items:center;box-shadow:0 4px 12px rgba(var(--ink-rgb),.06);"><img src="images/tech/nextdotjs.svg" alt="Next.js" width="17" height="17" style="width:17px;height:17px;display:block;" /></span>
+                  <span title="Tailwind CSS" style="width:31px;height:31px;border-radius:9px;background:#fff;border:1px solid rgba(var(--ink-rgb),.09);display:grid;place-items:center;box-shadow:0 4px 12px rgba(var(--ink-rgb),.06);"><img src="images/tech/tailwindcss.svg" alt="Tailwind CSS" width="17" height="17" style="width:17px;height:17px;display:block;" /></span>
                   <span title="Node.js" style="width:31px;height:31px;border-radius:9px;background:#fff;border:1px solid rgba(var(--ink-rgb),.09);display:grid;place-items:center;box-shadow:0 4px 12px rgba(var(--ink-rgb),.06);"><img src="images/tech/nodedotjs.svg" alt="Node.js" width="17" height="17" style="width:17px;height:17px;display:block;" /></span>
                   <span title="Supabase" style="width:31px;height:31px;border-radius:9px;background:#fff;border:1px solid rgba(var(--ink-rgb),.09);display:grid;place-items:center;box-shadow:0 4px 12px rgba(var(--ink-rgb),.06);"><img src="images/tech/supabase.svg" alt="Supabase" width="17" height="17" style="width:17px;height:17px;display:block;" /></span>
                   <span title="PostgreSQL" style="width:31px;height:31px;border-radius:9px;background:#fff;border:1px solid rgba(var(--ink-rgb),.09);display:grid;place-items:center;box-shadow:0 4px 12px rgba(var(--ink-rgb),.06);"><img src="images/tech/postgresql.svg" alt="PostgreSQL" width="17" height="17" style="width:17px;height:17px;display:block;" /></span>
                   <span title="Firebase" style="width:31px;height:31px;border-radius:9px;background:#fff;border:1px solid rgba(var(--ink-rgb),.09);display:grid;place-items:center;box-shadow:0 4px 12px rgba(var(--ink-rgb),.06);"><img src="images/tech/firebase.svg" alt="Firebase" width="17" height="17" style="width:17px;height:17px;display:block;" /></span>
                   <span title="Vercel" style="width:31px;height:31px;border-radius:9px;background:#fff;border:1px solid rgba(var(--ink-rgb),.09);display:grid;place-items:center;box-shadow:0 4px 12px rgba(var(--ink-rgb),.06);"><img src="images/tech/vercel.svg" alt="Vercel" width="17" height="17" style="width:17px;height:17px;display:block;" /></span>
+                  <span title="Figma" style="width:31px;height:31px;border-radius:9px;background:#fff;border:1px solid rgba(var(--ink-rgb),.09);display:grid;place-items:center;box-shadow:0 4px 12px rgba(var(--ink-rgb),.06);"><img src="images/tech/figma.svg" alt="Figma" width="17" height="17" style="width:17px;height:17px;display:block;" /></span>
+                  <span title="Framer" style="width:31px;height:31px;border-radius:9px;background:#fff;border:1px solid rgba(var(--ink-rgb),.09);display:grid;place-items:center;box-shadow:0 4px 12px rgba(var(--ink-rgb),.06);"><img src="images/tech/framer.svg" alt="Framer" width="17" height="17" style="width:17px;height:17px;display:block;" /></span>
                 </div>
               </div>
             </div>
@@ -2758,6 +2968,43 @@
               </div>
             </article>
 
+            <!-- Card 6: UI/UX & Web Design -->
+            <article
+              style="flex:0 0 clamp(258px,27vw,368px);min-width:0;background:var(--card);border:1px solid rgba(var(--ink-rgb),.1);border-radius:22px;padding:26px;display:grid;gap:18px;align-content:space-between;min-height:360px;">
+              <span
+                style="justify-self:start;display:flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:14px;background:var(--chip);">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B85520" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                  <path d="M2 2l7.586 7.586" />
+                  <circle cx="11" cy="11" r="2" />
+                </svg>
+              </span>
+              <div>
+                <h3
+                  style="font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:34px;line-height:.95;letter-spacing:-.01em;margin:0 0 12px;color:var(--ink);text-transform:uppercase;">
+                  UI/UX &amp; Web Design</h3>
+                <p style="margin:0 0 14px;font-size:14.5px;line-height:1.6;color:rgba(var(--ink-rgb),.68);">
+                  Website and mobile app interfaces designed in Figma and Framer, then built with Next.js, Tailwind CSS and Flutter.</p>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                  <span
+                    style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.6);border:1px solid rgba(var(--ink-rgb),.16);padding:5px 10px;border-radius:999px;">FIGMA</span>
+                  <span
+                    style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.6);border:1px solid rgba(var(--ink-rgb),.16);padding:5px 10px;border-radius:999px;">FRAMER</span>
+                  <span
+                    style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.6);border:1px solid rgba(var(--ink-rgb),.16);padding:5px 10px;border-radius:999px;">WEB UI</span>
+                  <span
+                    style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.6);border:1px solid rgba(var(--ink-rgb),.16);padding:5px 10px;border-radius:999px;">APP UI</span>
+                  <span
+                    style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.6);border:1px solid rgba(var(--ink-rgb),.16);padding:5px 10px;border-radius:999px;">DESIGN
+                    SYSTEMS</span>
+                  <span
+                    style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.6);border:1px solid rgba(var(--ink-rgb),.16);padding:5px 10px;border-radius:999px;">PROTOTYPING</span>
+                </div>
+              </div>
+            </article>
+
             <!-- Card 5: AI Integrations & Automation -->
             <article
               style="flex:0 0 clamp(258px,27vw,368px);min-width:0;background:var(--ink);border:1px solid rgba(var(--ink-rgb),.1);border-radius:22px;padding:26px;display:grid;gap:18px;align-content:space-between;min-height:360px;">
@@ -2788,7 +3035,7 @@
           </div>
         </section>
 
-        <!-- ================= WEB APPLICATIONS (sticky scroll story) ================= -->
+        <!-- ================= MY WORK (tabs: web apps / Android apps / web design) ================= -->
         <section id="work" style="background:var(--surface);">
           <!-- Section header -->
           <div
@@ -2796,294 +3043,377 @@
             <div>
               <div
                 style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:rgba(var(--ink-rgb),.55);margin-bottom:14px;">
-                02 / WEB APPLICATIONS</div>
+                02 / MY WORK</div>
               <h2
                 style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(46px,9vw,168px);line-height:.82;letter-spacing:-.02em;margin:0;color:var(--ink);text-transform:uppercase;">
-                Web<br />Applications</h2>
+                My<br />Work</h2>
             </div>
             <p
               style="margin:0;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.6);text-transform:uppercase;">
-              Production websites &amp; SaaS platforms</p>
+              Web apps, Android apps &amp; UI design</p>
           </div>
 
-          <div class="ws">
-            <div class="ws-steps">
+          <!-- Tabs -->
+          <div class="work-tabs" role="tablist" aria-label="Work categories">
+            <button type="button" class="work-tab" role="tab" aria-selected="{{ tabSel0 }}" onClick="{{ goTab0 }}">Web Applications<span class="work-tab-count">04</span></button>
+            <button type="button" class="work-tab" role="tab" aria-selected="{{ tabSel1 }}" onClick="{{ goTab1 }}">Android Apps<span class="work-tab-count">03</span></button>
+            <button type="button" class="work-tab" role="tab" aria-selected="{{ tabSel2 }}" onClick="{{ goTab2 }}">Web Design<span class="work-tab-count">01</span></button>
+          </div>
 
-              <!-- Web 1: Distaura -->
-              <div class="ws-step" id="distaura" data-ws-step="0" data-on="{{ wsOn0 }}">
-                <div class="ws-meta">
-                  <span class="ws-num">01 / 04</span>
-                  <span class="ws-chip">B2B website &middot; lead generation</span>
-                  <span class="ws-badge" style="background:#1B7A3E;">Live</span>
-                </div>
-                <h3 class="ws-title">Distaura</h3>
-                <p class="ws-lede">A live B2B catalogue where Indian businesses browse services with indicative pricing and reach the team on WhatsApp.</p>
-                <ul class="ws-points">
-                  <li><b>Problem</b> Empty catalogue, a broken pricing link, claims that couldn't be backed up, and no way to see where enquiries came from.</li>
-                  <li><b>Built</b> Service catalogue with indicative pricing, WhatsApp contact buttons, a quotation page and enquiry forms.</li>
-                  <li><b>Tracking</b> Google Analytics 4, Meta Pixel and Search Console, with lead conversion tracking on every form.</li>
-                  <li><b>Credibility</b> Rewrote site copy and legal pages, removed unsupported claims, and showed supplier prices as indicative ranges.</li>
-                  <li><b>Next</b> A private founders' CRM portal, in progress.</li>
-                </ul>
-                <div class="ws-kpis">
-                  <div><b>18</b><span>Services in the catalogue</span></div>
-                  <div><b>4</b><span>Tracked enquiry forms</span></div>
-                </div>
-                <p class="ws-role"><span>Role</span> Developer &mdash; build, deploy, analytics <span>&middot;</span> <i class="ws-date">Oct&ndash;Nov 2026</i></p>
-                <div class="ws-tags"><span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>Tailwind CSS 4</span><span>Supabase</span><span>Vercel</span><span>GA4</span><span>Meta Pixel</span></div>
-                <a class="ws-inline" href="https://www.distaura.com/" target="_blank" rel="noopener noreferrer" aria-label="Open distaura.com">
-                  <span class="ws-bar"><i></i><i></i><i></i><span class="ws-url">distaura.com</span></span>
-                  <img src="images/distaura-live.webp" alt="Distaura home page — your distribution partner for India's enterprise market" loading="lazy" />
-                </a>
-                <div class="ws-ctas">
-                  <a class="ws-cta" href="https://www.distaura.com/" target="_blank" rel="noopener noreferrer">Visit distaura.com &#8599;</a>
-                  <a class="ws-cta ws-ghost" href="https://www.distaura.com/products" target="_blank" rel="noopener noreferrer">Browse the catalogue &#8599;</a>
-                </div>
-              </div>
+          <!-- Panel 1: Web applications -->
+          <div class="work-panel" id="web-apps" role="tabpanel" data-on="{{ tab0 }}">
+            <div class="ws">
+              <div class="ws-steps">
 
-              <!-- Web 2: HappyBites -->
-              <div class="ws-step" id="happybites" data-ws-step="1" data-on="{{ wsOn1 }}">
-                <div class="ws-meta">
-                  <span class="ws-num">02 / 04</span>
-                  <span class="ws-chip">FinTech for education &middot; client project</span>
-                  <span class="ws-badge" style="background:#B85520;">Live demo</span>
-                </div>
-                <h3 class="ws-title">HappyBites</h3>
-                <p class="ws-lede">A cashless campus canteen: parents top up online, students pay with a QR card, and the owner sees every rupee.</p>
-                <ul class="ws-points">
-                  <li><b>Problem</b> Cash and change at a busy counter, no parental say over spending, and no clear view of daily sales or unspent balances.</li>
-                  <li><b>Counter</b> Tap dishes, scan the student's QR card, done. No staff login, so the queue keeps moving.</li>
-                  <li><b>Parents</b> Top up with Razorpay, set daily limits, per-order caps and blocked food categories, or block the card.</li>
-                  <li><b>Owner</b> Sales today and all-time, trends by day, week and month, best sellers, and a &ldquo;where the money is&rdquo; breakdown, plus menu, offers and cash top-ups.</li>
-                  <li><b>Money safety</b> The server prices every order, parent limits are checked in the same database transaction as the payment, and no payment can be credited twice.</li>
-                  <li><b>Next</b> Payments run in Razorpay test mode; the real launch is pending.</li>
-                </ul>
-                <div class="ws-kpis">
-                  <div><b>3</b><span>Portals in one app</span></div>
-                  <div><b>37</b><span>Automated tests</span></div>
-                </div>
-                <p class="ws-role"><span>Role</span> Sole designer and full-stack developer <span>&middot;</span> <i class="ws-date">Oct&ndash;Nov 2026, 6 weeks</i></p>
-                <div class="ws-tags"><span>React 18</span><span>Vite</span><span>React Router</span><span>Node.js</span><span>Express</span><span>SQLite</span><span>Razorpay</span><span>Vercel</span></div>
-                <a class="ws-inline" href="https://www.happybitess.com/" target="_blank" rel="noopener noreferrer" aria-label="Open the HappyBites live demo">
-                  <span class="ws-bar"><i></i><i></i><i></i><span class="ws-url">happybitess.com</span></span>
-                  <img src="images/happybites-cover.webp" alt="HappyBites — prepaid QR wallet for a campus canteen" loading="lazy" />
-                </a>
-                <div class="ws-ctas">
-                  <a class="ws-cta" href="https://www.happybitess.com/" target="_blank" rel="noopener noreferrer">View live demo &#8599;</a>
-                  <a class="ws-cta ws-ghost" href="https://github.com/Jagadish110/Happybites" target="_blank" rel="noopener noreferrer">View code on GitHub &#8599;</a>
-                </div>
-              </div>
-
-              <!-- Web 3: Localty -->
-              <div class="ws-step" id="localty" data-ws-step="2" data-on="{{ wsOn2 }}">
-                <div class="ws-meta">
-                  <span class="ws-num">03 / 04</span>
-                  <span class="ws-chip">Hyperlocal marketplace &middot; web + Android</span>
-                  <span class="ws-badge" style="background:#1B7A3E;">Live</span>
-                </div>
-                <h3 class="ws-title">Localty</h3>
-                <p class="ws-lede">One platform to order food and groceries from shops nearby, where sellers run their shop and riders deliver, all in the same app.</p>
-                <ul class="ws-points">
-                  <li><b>Problem</b> Small restaurants and kirana stores have no simple way to take orders online, and big delivery apps charge high commissions and leave them out.</li>
-                  <li><b>Customers</b> Shops near your location, guest browsing, dish photo galleries, and a cart that warns you when a shop is closed.</li>
-                  <li><b>Sellers</b> Menus with several photos per dish, shop banner and profile, a checked FSSAI licence upload, and incoming orders with address and map link.</li>
-                  <li><b>Riders</b> Order alerts that reach the phone even when the app is closed, with the customer's name, address and item photos before pickup.</li>
-                  <li><b>Android</b> One app with Customer, Seller and Rider modes, now in device testing ahead of the Play Store.</li>
-                  <li><b>Payments</b> Cash on delivery in the app; Cashfree payments with automatic seller payouts are wired up on the web.</li>
-                </ul>
-                <div class="ws-kpis">
-                  <div><b>3</b><span>Roles, one app and backend</span></div>
-                  <div><b>47</b><span>DB migrations with access rules</span></div>
-                </div>
-                <p class="ws-role"><span>Team</span> Own product, built with Arpit Kumar <span>&middot;</span> <i class="ws-date">Live since Nov 2026</i></p>
-                <div class="ws-tags"><span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>Fastify</span><span>Supabase</span><span>Expo / React Native</span><span>Firebase FCM</span><span>Cashfree</span><span>Vercel</span></div>
-                <a class="ws-inline" href="https://www.localty.in/" target="_blank" rel="noopener noreferrer" aria-label="Open localty.in">
-                  <span class="ws-bar"><i></i><i></i><i></i><span class="ws-url">localty.in</span></span>
-                  <img src="images/localty-cover.webp" alt="Localty — order food and groceries from shops nearby" loading="lazy" />
-                </a>
-                <div class="ws-ctas">
-                  <a class="ws-cta" href="https://www.localty.in/" target="_blank" rel="noopener noreferrer">Visit localty.in &#8599;</a>
-                </div>
-              </div>
-
-              <!-- Web 4: CodeSafe -->
-              <div class="ws-step" id="codesafe" data-ws-step="3" data-on="{{ wsOn3 }}">
-                <div class="ws-meta">
-                  <span class="ws-num">04 / 04</span>
-                  <span class="ws-chip">AI security analysis</span>
-                </div>
-                <h3 class="ws-title">CodeSafe</h3>
-                <p class="ws-lede">Multi-agent security scanner for AI-generated code</p>
-                <p class="ws-body">Six specialist AI agents scan a codebase in parallel &mdash; secrets, authentication, injection, cryptography, AI anti-patterns and production readiness. It builds a dependency graph instead of scanning files one by one.</p>
-                <div class="ws-kpis">
-                  <div><b>6</b><span>Specialist AI agents</span></div>
-                  <div><b>Graph</b><span>Dependency-aware scan</span></div>
-                </div>
-                <div class="ws-tags"><span>Multi-agent</span><span>Static analysis</span><span>Full-stack</span></div>
-                <a class="ws-inline" href="https://codesafe.co.in/" target="_blank" rel="noopener noreferrer" aria-label="Open codesafe.co.in">
-                  <span class="ws-bar"><i></i><i></i><i></i><span class="ws-url">codesafe.co.in</span></span>
-                  <img src="images/codesafe-live.webp" alt="CodeSafe home page — secure your AI-generated code" loading="lazy" />
-                </a>
-                <div class="ws-ctas">
-                  <a class="ws-cta" href="https://codesafe.co.in/" target="_blank" rel="noopener noreferrer">Visit codesafe.co.in &#8599;</a>
-                  <button type="button" class="ws-cta ws-ghost" onClick="{{ openCodesafe }}">View screens</button>
-                </div>
-              </div>
-
-            </div>
-
-            <!-- Sticky stage: swaps the screen as the story scrolls (desktop only) -->
-            <div class="ws-stage" aria-hidden="true">
-              <div class="ws-stage-inner">
-                <div class="ws-browser">
-                  <span class="ws-bar"><i></i><i></i><i></i><span class="ws-url">{{ wsUrl }}</span></span>
-                  <div class="ws-screen">
-                    <img data-on="{{ wsOn0 }}" src="images/distaura-live.webp" alt="" />
-                    <img data-on="{{ wsOn1 }}" src="images/happybites-cover.webp" alt="" />
-                    <img data-on="{{ wsOn2 }}" src="images/localty-cover.webp" alt="" />
-                    <img data-on="{{ wsOn3 }}" src="images/codesafe-live.webp" alt="" />
+                <!-- Web 1: Distaura -->
+                <div class="ws-step" id="distaura" data-ws-step="0" data-on="{{ wsOn0 }}">
+                  <div class="ws-meta">
+                    <span class="ws-num">01 / 04</span>
+                    <span class="ws-chip">B2B website &middot; lead generation</span>
+                    <span class="ws-badge" style="background:#1B7A3E;">Live</span>
+                  </div>
+                  <h3 class="ws-title">Distaura</h3>
+                  <p class="ws-lede">A live B2B catalogue where Indian businesses browse services with indicative pricing and reach the team on WhatsApp.</p>
+                  <ul class="ws-points">
+                    <li><b>Problem</b> Empty catalogue, a broken pricing link, claims that couldn't be backed up, and no way to see where enquiries came from.</li>
+                    <li><b>Built</b> Service catalogue with indicative pricing, WhatsApp contact buttons, a quotation page and enquiry forms.</li>
+                    <li><b>Tracking</b> Google Analytics 4, Meta Pixel and Search Console, with lead conversion tracking on every form.</li>
+                    <li><b>Credibility</b> Rewrote site copy and legal pages, removed unsupported claims, and showed supplier prices as indicative ranges.</li>
+                    <li><b>Next</b> A private founders' CRM portal, in progress.</li>
+                  </ul>
+                  <div class="ws-kpis">
+                    <div><b>18</b><span>Services in the catalogue</span></div>
+                    <div><b>4</b><span>Tracked enquiry forms</span></div>
+                  </div>
+                  <p class="ws-role"><span>Role</span> Developer &mdash; build, deploy, analytics <span>&middot;</span> <i class="ws-date">Oct&ndash;Nov 2026</i></p>
+                  <div class="ws-tags"><span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>Tailwind CSS 4</span><span>Supabase</span><span>Vercel</span><span>GA4</span><span>Meta Pixel</span></div>
+                  <a class="ws-inline" href="https://www.distaura.com/" target="_blank" rel="noopener noreferrer" aria-label="Open distaura.com">
+                    <span class="ws-bar"><i></i><i></i><i></i><span class="ws-url">distaura.com</span></span>
+                    <img src="images/distaura-live.webp" alt="Distaura home page — your distribution partner for India's enterprise market" loading="lazy" />
+                  </a>
+                  <div class="ws-ctas">
+                    <a class="ws-cta" href="https://www.distaura.com/" target="_blank" rel="noopener noreferrer">Visit distaura.com &#8599;</a>
+                    <a class="ws-cta ws-ghost" href="https://www.distaura.com/products" target="_blank" rel="noopener noreferrer">Browse the catalogue &#8599;</a>
                   </div>
                 </div>
-                <div class="ws-progress">
-                  <button type="button" tabindex="-1" data-on="{{ wsDone0 }}" onClick="{{ wsGo0 }}"><i></i><span>Distaura</span></button>
-                  <button type="button" tabindex="-1" data-on="{{ wsDone1 }}" onClick="{{ wsGo1 }}"><i></i><span>HappyBites</span></button>
-                  <button type="button" tabindex="-1" data-on="{{ wsDone2 }}" onClick="{{ wsGo2 }}"><i></i><span>Localty</span></button>
-                  <button type="button" tabindex="-1" data-on="{{ wsDone3 }}" onClick="{{ wsGo3 }}"><i></i><span>CodeSafe</span></button>
+
+                <!-- Web 2: HappyBites -->
+                <div class="ws-step" id="happybites" data-ws-step="1" data-on="{{ wsOn1 }}">
+                  <div class="ws-meta">
+                    <span class="ws-num">02 / 04</span>
+                    <span class="ws-chip">FinTech for education &middot; client project</span>
+                    <span class="ws-badge" style="background:#1B7A3E;">Completed</span>
+                  </div>
+                  <h3 class="ws-title">HappyBites</h3>
+                  <p class="ws-lede">A cashless campus canteen: parents top up online, students pay with a QR card, and the owner sees every rupee.</p>
+                  <ul class="ws-points">
+                    <li><b>Problem</b> Cash and change at a busy counter, no parental say over spending, and no clear view of daily sales or unspent balances.</li>
+                    <li><b>Counter</b> Tap dishes, scan the student's QR card, done. No staff login, so the queue keeps moving.</li>
+                    <li><b>Parents</b> Top up with Razorpay, set daily limits, per-order caps and blocked food categories, or block the card.</li>
+                    <li><b>Owner</b> Sales today and all-time, trends by day, week and month, best sellers, and a &ldquo;where the money is&rdquo; breakdown, plus menu, offers and cash top-ups.</li>
+                    <li><b>Money safety</b> The server prices every order, parent limits are checked in the same database transaction as the payment, and no payment can be credited twice.</li>
+                  </ul>
+                  <div class="ws-kpis">
+                    <div><b>3</b><span>Portals in one app</span></div>
+                    <div><b>37</b><span>Automated tests</span></div>
+                  </div>
+                  <p class="ws-role"><span>Role</span> Sole designer and full-stack developer <span>&middot;</span> <i class="ws-date">Oct&ndash;Nov 2026, 6 weeks</i></p>
+                  <div class="ws-tags"><span>React 18</span><span>Vite</span><span>React Router</span><span>Node.js</span><span>Express</span><span>SQLite</span><span>Razorpay</span><span>Vercel</span></div>
+                  <a class="ws-inline" href="https://www.happybitess.com/" target="_blank" rel="noopener noreferrer" aria-label="Open happybitess.com">
+                    <span class="ws-bar"><i></i><i></i><i></i><span class="ws-url">happybitess.com</span></span>
+                    <img src="images/happybites-cover.webp" alt="HappyBites — prepaid QR wallet for a campus canteen" loading="lazy" />
+                  </a>
+                  <div class="ws-ctas">
+                    <a class="ws-cta" href="https://www.happybitess.com/" target="_blank" rel="noopener noreferrer">Visit happybitess.com &#8599;</a>
+                  </div>
+                </div>
+
+                <!-- Web 3: Localty -->
+                <div class="ws-step" id="localty" data-ws-step="2" data-on="{{ wsOn2 }}">
+                  <div class="ws-meta">
+                    <span class="ws-num">03 / 04</span>
+                    <span class="ws-chip">Hyperlocal marketplace &middot; web + Android</span>
+                    <span class="ws-badge" style="background:#1B7A3E;">Live</span>
+                  </div>
+                  <h3 class="ws-title">Localty</h3>
+                  <p class="ws-lede">One platform to order food and groceries from shops nearby, where sellers run their shop and riders deliver, all in the same app.</p>
+                  <ul class="ws-points">
+                    <li><b>Problem</b> Small restaurants and kirana stores have no simple way to take orders online, and big delivery apps charge high commissions and leave them out.</li>
+                    <li><b>Customers</b> Shops near your location, guest browsing, dish photo galleries, and a cart that warns you when a shop is closed.</li>
+                    <li><b>Sellers</b> Menus with several photos per dish, shop banner and profile, a checked FSSAI licence upload, and incoming orders with address and map link.</li>
+                    <li><b>Riders</b> Order alerts that reach the phone even when the app is closed, with the customer's name, address and item photos before pickup.</li>
+                    <li><b>Android</b> One app with Customer, Seller and Rider modes, now in device testing ahead of the Play Store.</li>
+                    <li><b>Payments</b> Cash on delivery in the app; Cashfree payments with automatic seller payouts are wired up on the web.</li>
+                  </ul>
+                  <div class="ws-kpis">
+                    <div><b>3</b><span>Roles, one app and backend</span></div>
+                    <div><b>47</b><span>DB migrations with access rules</span></div>
+                  </div>
+                  <p class="ws-role"><span>Team</span> Own product, built with Arpit Kumar <span>&middot;</span> <i class="ws-date">Live since Nov 2026</i></p>
+                  <div class="ws-tags"><span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>Fastify</span><span>Supabase</span><span>Expo / React Native</span><span>Firebase FCM</span><span>Cashfree</span><span>Vercel</span></div>
+                  <a class="ws-inline" href="https://www.localty.in/" target="_blank" rel="noopener noreferrer" aria-label="Open localty.in">
+                    <span class="ws-bar"><i></i><i></i><i></i><span class="ws-url">localty.in</span></span>
+                    <img src="images/localty-cover.webp" alt="Localty — order food and groceries from shops nearby" loading="lazy" />
+                  </a>
+                  <div class="ws-ctas">
+                    <a class="ws-cta" href="https://www.localty.in/" target="_blank" rel="noopener noreferrer">Visit localty.in &#8599;</a>
+                  </div>
+                </div>
+
+                <!-- Web 4: CodeSafe -->
+                <div class="ws-step" id="codesafe" data-ws-step="3" data-on="{{ wsOn3 }}">
+                  <div class="ws-meta">
+                    <span class="ws-num">04 / 04</span>
+                    <span class="ws-chip">AI security analysis</span>
+                  </div>
+                  <h3 class="ws-title">CodeSafe</h3>
+                  <p class="ws-lede">Multi-agent security scanner for AI-generated code</p>
+                  <p class="ws-body">Six specialist AI agents scan a codebase in parallel &mdash; secrets, authentication, injection, cryptography, AI anti-patterns and production readiness. It builds a dependency graph instead of scanning files one by one.</p>
+                  <div class="ws-kpis">
+                    <div><b>6</b><span>Specialist AI agents</span></div>
+                    <div><b>Graph</b><span>Dependency-aware scan</span></div>
+                  </div>
+                  <div class="ws-tags"><span>Multi-agent</span><span>Static analysis</span><span>Full-stack</span></div>
+                  <a class="ws-inline" href="https://codesafe.co.in/" target="_blank" rel="noopener noreferrer" aria-label="Open codesafe.co.in">
+                    <span class="ws-bar"><i></i><i></i><i></i><span class="ws-url">codesafe.co.in</span></span>
+                    <img src="images/codesafe-live.webp" alt="CodeSafe home page — secure your AI-generated code" loading="lazy" />
+                  </a>
+                  <div class="ws-ctas">
+                    <a class="ws-cta" href="https://codesafe.co.in/" target="_blank" rel="noopener noreferrer">Visit codesafe.co.in &#8599;</a>
+                    <button type="button" class="ws-cta ws-ghost" onClick="{{ openCodesafe }}">View screens</button>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Sticky stage: swaps the screen as the story scrolls (desktop only) -->
+              <div class="ws-stage" aria-hidden="true">
+                <div class="ws-stage-inner">
+                  <div class="ws-browser">
+                    <span class="ws-bar"><i></i><i></i><i></i><span class="ws-url">{{ wsUrl }}</span></span>
+                    <div class="ws-screen">
+                      <img data-on="{{ wsOn0 }}" src="images/distaura-live.webp" alt="" />
+                      <img data-on="{{ wsOn1 }}" src="images/happybites-cover.webp" alt="" />
+                      <img data-on="{{ wsOn2 }}" src="images/localty-cover.webp" alt="" />
+                      <img data-on="{{ wsOn3 }}" src="images/codesafe-live.webp" alt="" />
+                    </div>
+                  </div>
+                  <div class="ws-progress">
+                    <button type="button" tabindex="-1" data-on="{{ wsDone0 }}" onClick="{{ wsGo0 }}"><i></i><span>Distaura</span></button>
+                    <button type="button" tabindex="-1" data-on="{{ wsDone1 }}" onClick="{{ wsGo1 }}"><i></i><span>HappyBites</span></button>
+                    <button type="button" tabindex="-1" data-on="{{ wsDone2 }}" onClick="{{ wsGo2 }}"><i></i><span>Localty</span></button>
+                    <button type="button" tabindex="-1" data-on="{{ wsDone3 }}" onClick="{{ wsGo3 }}"><i></i><span>CodeSafe</span></button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </section>
 
-        <!-- ================= MOBILE APPS (phone fan) ================= -->
-        <section id="work-apps" style="background:var(--surface);">
-          <!-- Section header -->
-          <div
-            style="padding:var(--work-head-py) var(--work-head-px);display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap;">
-            <div>
-              <div
-                style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:rgba(var(--ink-rgb),.55);margin-bottom:14px;">
-                03 / MOBILE APPS</div>
-              <h2
-                style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(46px,9vw,168px);line-height:.82;letter-spacing:-.02em;margin:0;color:var(--ink);text-transform:uppercase;">
-                Mobile<br />Apps</h2>
+          <!-- Panel 2: Android apps -->
+          <div class="work-panel" id="work-apps" role="tabpanel" data-on="{{ tab1 }}">
+            <div class="mf">
+
+              <!-- App 1: Proteinix -->
+              <div class="mf-row" id="proteinix">
+                <div class="mf-txt">
+                  <div class="ws-meta">
+                    <span class="ws-num">01 / 03</span>
+                    <span class="ws-chip">Health and nutrition &middot; Android</span>
+                    <span class="ws-badge" style="background:#B85520;">In development</span>
+                  </div>
+                  <h3 class="ws-title">Proteinix</h3>
+                  <p class="ws-lede">A nutrition app that checks its own database of about 22,500 foods first, and asks AI only about what it doesn't know.</p>
+                  <ul class="ws-points">
+                    <li><b>Problem</b> Logging meals is slow, sending every entry to AI adds delay and cost, and battery managers can break background step and sleep tracking.</li>
+                    <li><b>Logging</b> Food by search, barcode, photo, voice or text, with calories, protein, water, steps and sleep in one place.</li>
+                    <li><b>Food database</b> Built from USDA and Open Food Facts data and checked before any AI call.</li>
+                    <li><b>AI coach</b> Powered by Gemini, with usage limits enforced on the server.</li>
+                    <li><b>Backend</b> Supabase with Row Level Security and Edge Functions.</li>
+                    <li><b>Next</b> Free and Pro plans with Razorpay subscriptions are built, not yet live. Running on test phones ahead of the Play Store.</li>
+                  </ul>
+                  <div class="ws-kpis">
+                    <div><b>~22,500</b><span>Foods in the database, up from 94</span></div>
+                    <div><b>10,223</b><span>Indian packaged products by barcode</span></div>
+                  </div>
+                  <p class="ws-role"><span>Role</span> Co-founder and full-stack developer <span>&middot;</span> <i class="ws-date">Sep 2026 &ndash; present</i></p>
+                  <div class="ws-tags"><span>Flutter</span><span>Dart</span><span>Riverpod</span><span>Hive</span><span>Kotlin</span><span>Supabase</span><span>Gemini</span><span>Health Connect</span><span>Razorpay</span></div>
+                  <div class="ws-ctas">
+                    <button type="button" class="ws-cta" onClick="{{ openDemo }}">&#9654; Watch the demo</button>
+                    <a class="ws-cta ws-ghost" href="https://proteinix.vercel.app/" target="_blank" rel="noopener noreferrer">Join waitlist &#8599;</a>
+                  </div>
+                </div>
+                <button type="button" class="mf-fan" onClick="{{ openDemo }}" aria-label="Watch the Proteinix demo video">
+                  <span class="mf-phone mf-p1"><img src="images/proteinix-analyze.png" alt="Proteinix AI meal analysis" loading="lazy" /></span>
+                  <span class="mf-phone mf-p2"><video class="mf-video" src="videos/proteinix-loop.mp4" poster="videos/proteinix-poster.jpg" muted="true" loop="true" playsInline="true" preload="none" data-inview-play="1" aria-hidden="true"></video></span>
+                  <span class="mf-phone mf-p3"><img src="images/proteinix-coach.png" alt="Proteinix AI coach" loading="lazy" /></span>
+                  <span class="mf-hint">&#9654; Watch demo &middot; 3:29</span>
+                </button>
+              </div>
+
+              <!-- App 2: EV Companion -->
+              <div class="mf-row mf-rev" id="evcompanion">
+                <div class="mf-txt">
+                  <div class="ws-meta">
+                    <span class="ws-num">02 / 03</span>
+                    <span class="ws-chip">EV tools &middot; Android</span>
+                    <span class="ws-badge" style="background:#B85520;">In development</span>
+                  </div>
+                  <h3 class="ws-title">EV Companion</h3>
+                  <p class="ws-lede">An offline-first EV app for Catalyst Core Studios. I built its calculators, comparison, profile and first-run setup.</p>
+                  <ul class="ws-points">
+                    <li><b>Problem</b> EV owners need charging cost, range, running cost and a petrol or diesel comparison for their own vehicle and tariff, without a connection.</li>
+                    <li><b>Calculators</b> The calculation layer and 11 calculator screens in the Calculate hub, with Charging Cost results saved.</li>
+                    <li><b>Compare</b> EV against petrol or diesel, with values you can edit.</li>
+                    <li><b>Setup</b> Splash screen, four-step onboarding that saves the user's setup, vehicle add, edit and delete, and profile settings for vehicle, tariff, currency and units.</li>
+                    <li><b>Tests</b> Unit tests for the profile and onboarding flows.</li>
+                    <li><b>Team</b> A product owner and a second developer, who owns tracking and storage. Working towards v1.</li>
+                  </ul>
+                  <div class="ws-kpis">
+                    <div><b>11</b><span>Calculator screens</span></div>
+                    <div><b>110</b><span>Unit tests passing in the project</span></div>
+                  </div>
+                  <p class="ws-role"><span>Role</span> Android developer, team of 3 <span>&middot;</span> <i class="ws-date">Oct&ndash;Nov 2026</i></p>
+                  <div class="ws-tags"><span>Kotlin</span><span>Jetpack Compose</span><span>Material 3</span><span>Navigation Compose</span><span>Hilt</span><span>Room</span><span>DataStore</span><span>Coroutines + StateFlow</span><span>JUnit</span></div>
+                  <div class="ws-ctas">
+                    <button type="button" class="ws-cta" onClick="{{ openEvCompanion }}">View all screens</button>
+                  </div>
+                </div>
+                <button type="button" class="mf-fan" onClick="{{ openEvCompanion }}" aria-label="View all EV Companion screens">
+                  <span class="mf-phone mf-p1"><img src="images/evcompanion-calculate.png" alt="EV Companion Calculate hub" loading="lazy" /></span>
+                  <span class="mf-phone mf-p2"><img src="images/evcompanion-home.png" alt="EV Companion home" loading="lazy" /></span>
+                  <span class="mf-phone mf-p3"><img src="images/evcompanion-compare.png" alt="EV Companion EV vs fuel comparison" loading="lazy" /></span>
+                  <span class="mf-hint">4 screens &#8599;</span>
+                </button>
+              </div>
+
+              <!-- App 3: DocFlow -->
+              <div class="mf-row" id="docflow">
+                <div class="mf-txt">
+                  <div class="ws-meta">
+                    <span class="ws-num">03 / 03</span>
+                    <span class="ws-chip">Document tools &middot; Android</span>
+                    <span class="ws-badge" style="background:#B85520;">Ongoing</span>
+                  </div>
+                  <h3 class="ws-title">DocFlow</h3>
+                  <p class="ws-lede">An offline Android app that converts, reads, edits and scans PDF, Word and PowerPoint files, often without opening it, and never uploads a file.</p>
+                  <ul class="ws-points">
+                    <li><b>Problem</b> Converting on a phone means a separate app, hunting for the file and sitting through ads, and many converters upload private documents.</li>
+                    <li><b>Popup converter</b> Share a file or select text in any app and a small panel offers the right tools. Also on a Quick Settings tile and home-screen shortcuts.</li>
+                    <li><b>14 offline tools</b> Merge, split, compress, AES-256 lock and unlock, rotate, and conversions between PDF, images, text, Word and PowerPoint.</li>
+                    <li><b>Viewer and editor</b> Opens PDF, Word, PowerPoint, images and text. Sign, annotate and rearrange PDFs, and edit text in place in real .docx and .pptx files.</li>
+                    <li><b>Scanner</b> Camera scanning with edge detection or gallery photos, exported to PDF or Word.</li>
+                    <li><b>Next</b> Ongoing. The Play Store build is ready, not yet published.</li>
+                  </ul>
+                  <div class="ws-kpis">
+                    <div><b>0</b><span>Internet permissions</span></div>
+                    <div><b>16/16</b><span>On-device checks passing</span></div>
+                  </div>
+                  <p class="ws-role"><span>Type</span> Own product <span>&middot;</span> <i class="ws-date">24&ndash;29 Nov 2026, 6 days</i></p>
+                  <div class="ws-tags"><span>Kotlin</span><span>Jetpack Compose</span><span>Material 3</span><span>PdfBox-Android</span><span>ML Kit Document Scanner</span><span>Custom OOXML reader/writer</span><span>Haze</span><span>R8</span></div>
+                  <div class="ws-ctas">
+                    <button type="button" class="ws-cta" onClick="{{ openDocflow }}">View screens</button>
+                  </div>
+                </div>
+                <button type="button" class="mf-fan" onClick="{{ openDocflow }}" aria-label="View all DocFlow screens">
+                  <span class="mf-phone mf-p1"><img src="images/docflow-slides.webp" alt="DocFlow editing PowerPoint slides" loading="lazy" /></span>
+                  <span class="mf-phone mf-p2"><img src="images/docflow-tools.webp" alt="DocFlow tools screen" loading="lazy" /></span>
+                  <span class="mf-phone mf-p3"><img src="images/docflow-word.webp" alt="DocFlow reading a Word document" loading="lazy" /></span>
+                  <span class="mf-hint">4 screens &#8599;</span>
+                </button>
+              </div>
+
             </div>
-            <p
-              style="margin:0;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.6);text-transform:uppercase;">
-              Native &amp; AI-powered mobile products</p>
           </div>
 
-          <div class="mf">
-
-            <!-- App 1: Proteinix -->
-            <div class="mf-row" id="proteinix">
-              <div class="mf-txt">
-                <div class="ws-meta">
-                  <span class="ws-num">01 / 03</span>
-                  <span class="ws-chip">Health and nutrition &middot; Android</span>
-                  <span class="ws-badge" style="background:#B85520;">In development</span>
+          <!-- Panel 3: Web design -->
+          <div class="work-panel" id="web-design" role="tabpanel" data-on="{{ tab2 }}">
+            <div class="wd-panel-intro">
+            <div class="wd-intro">
+              <p>UI designs for websites and products, from first wireframe to a polished, responsive prototype.</p>
+              <div class="wd-tools">
+                <div class="wd-group">
+                  <b>Design</b>
+                  <span><img src="images/tech/figma.svg" alt="" width="14" height="14" />Figma</span>
+                  <span><img src="images/tech/framer.svg" alt="" width="14" height="14" />Framer</span>
+                  <span>UI design</span>
+                  <span>Design systems</span>
+                  <span>Prototyping</span>
                 </div>
-                <h3 class="ws-title">Proteinix</h3>
-                <p class="ws-lede">A nutrition app that checks its own database of about 22,500 foods first, and asks AI only about what it doesn't know.</p>
-                <ul class="ws-points">
-                  <li><b>Problem</b> Logging meals is slow, sending every entry to AI adds delay and cost, and battery managers can break background step and sleep tracking.</li>
-                  <li><b>Logging</b> Food by search, barcode, photo, voice or text, with calories, protein, water, steps and sleep in one place.</li>
-                  <li><b>Food database</b> Built from USDA and Open Food Facts data and checked before any AI call.</li>
-                  <li><b>AI coach</b> Powered by Gemini, with usage limits enforced on the server.</li>
-                  <li><b>Backend</b> Supabase with Row Level Security and Edge Functions.</li>
-                  <li><b>Next</b> Free and Pro plans with Razorpay subscriptions are built, not yet live. Running on test phones ahead of the Play Store.</li>
-                </ul>
-                <div class="ws-kpis">
-                  <div><b>~22,500</b><span>Foods in the database, up from 94</span></div>
-                  <div><b>10,223</b><span>Indian packaged products by barcode</span></div>
+                <div class="wd-group">
+                  <b>Web</b>
+                  <span><img src="images/tech/nextdotjs.svg" alt="" width="14" height="14" />Next.js</span>
+                  <span><img src="images/tech/react.svg" alt="" width="14" height="14" />React</span>
+                  <span><img src="images/tech/tailwindcss.svg" alt="" width="14" height="14" />Tailwind CSS</span>
+                  <span>Responsive</span>
                 </div>
-                <p class="ws-role"><span>Role</span> Co-founder and full-stack developer <span>&middot;</span> <i class="ws-date">Sep 2026 &ndash; present</i></p>
-                <div class="ws-tags"><span>Flutter</span><span>Dart</span><span>Riverpod</span><span>Hive</span><span>Kotlin</span><span>Supabase</span><span>Gemini</span><span>Health Connect</span><span>Razorpay</span></div>
-                <div class="ws-ctas">
-                  <button type="button" class="ws-cta" onClick="{{ openDemo }}">&#9654; Watch the demo</button>
-                  <a class="ws-cta ws-ghost" href="https://proteinix.vercel.app/" target="_blank" rel="noopener noreferrer">Join waitlist &#8599;</a>
+                <div class="wd-group">
+                  <b>App</b>
+                  <span><img src="images/tech/flutter.svg" alt="" width="14" height="14" />Flutter</span>
+                  <span>Jetpack Compose</span>
+                  <span>Material 3</span>
+                  <span><img src="images/tech/react.svg" alt="" width="14" height="14" />React Native</span>
                 </div>
               </div>
-              <button type="button" class="mf-fan" onClick="{{ openDemo }}" aria-label="Watch the Proteinix demo video">
-                <span class="mf-phone mf-p1"><img src="images/proteinix-analyze.png" alt="Proteinix AI meal analysis" loading="lazy" /></span>
-                <span class="mf-phone mf-p2"><video class="mf-video" src="videos/proteinix-loop.mp4" poster="videos/proteinix-poster.jpg" muted="true" loop="true" playsInline="true" preload="none" data-inview-play="1" aria-hidden="true"></video></span>
-                <span class="mf-phone mf-p3"><img src="images/proteinix-coach.png" alt="Proteinix AI coach" loading="lazy" /></span>
-                <span class="mf-hint">&#9654; Watch demo &middot; 3:29</span>
-              </button>
             </div>
-
-            <!-- App 2: EV Companion -->
-            <div class="mf-row mf-rev" id="evcompanion">
-              <div class="mf-txt">
-                <div class="ws-meta">
-                  <span class="ws-num">02 / 03</span>
-                  <span class="ws-chip">EV tools &middot; Android</span>
-                  <span class="ws-badge" style="background:#B85520;">In development</span>
-                </div>
-                <h3 class="ws-title">EV Companion</h3>
-                <p class="ws-lede">An offline-first EV app for Catalyst Core Studios. I built its calculators, comparison, profile and first-run setup.</p>
-                <ul class="ws-points">
-                  <li><b>Problem</b> EV owners need charging cost, range, running cost and a petrol or diesel comparison for their own vehicle and tariff, without a connection.</li>
-                  <li><b>Calculators</b> The calculation layer and 11 calculator screens in the Calculate hub, with Charging Cost results saved.</li>
-                  <li><b>Compare</b> EV against petrol or diesel, with values you can edit.</li>
-                  <li><b>Setup</b> Splash screen, four-step onboarding that saves the user's setup, vehicle add, edit and delete, and profile settings for vehicle, tariff, currency and units.</li>
-                  <li><b>Tests</b> Unit tests for the profile and onboarding flows.</li>
-                  <li><b>Team</b> A product owner and a second developer, who owns tracking and storage. Working towards v1.</li>
-                </ul>
-                <div class="ws-kpis">
-                  <div><b>11</b><span>Calculator screens</span></div>
-                  <div><b>110</b><span>Unit tests passing in the project</span></div>
-                </div>
-                <p class="ws-role"><span>Role</span> Android developer, team of 3 <span>&middot;</span> <i class="ws-date">Oct&ndash;Nov 2026</i></p>
-                <div class="ws-tags"><span>Kotlin</span><span>Jetpack Compose</span><span>Material 3</span><span>Navigation Compose</span><span>Hilt</span><span>Room</span><span>DataStore</span><span>Coroutines + StateFlow</span><span>JUnit</span></div>
-                <div class="ws-ctas">
-                  <button type="button" class="ws-cta" onClick="{{ openEvCompanion }}">View all screens</button>
+            </div>
+            <!-- Case study: Mira Vale (concept) -->
+            <div class="ws wd-case" id="miravale">
+              <div class="ws-steps">
+                <div class="ws-step" data-on="1">
+                  <div class="ws-meta">
+                    <span class="ws-num">01 / 01</span>
+                    <span class="ws-chip">Illustrator portfolio &middot; Framer</span>
+                    <span class="ws-badge" style="background:#B85520;">Concept project</span>
+                  </div>
+                  <h3 class="ws-title">Mira Vale</h3>
+                  <p class="ws-lede">A portfolio for a commercial 2D artist that gives the artwork room to breathe and makes asking for a commission easy.</p>
+                  <ul class="ws-points">
+                    <li><b>Brief</b> A clean, creative portfolio on a no-code platform, quick to set up, with the art first and an easy way to get in touch.</li>
+                    <li><b>Look</b> A dark canvas so the colourful artwork stands out, with Bricolage Grotesque headlines, italic serif accents and Inter body text.</li>
+                    <li><b>Pages</b> Home, Work gallery, individual project views with image zoom, About and Contact.</li>
+                    <li><b>Motion</b> Layered artwork cards, a typing headline and a scrolling ticker of services.</li>
+                    <li><b>Enquiries</b> A &ldquo;Start a commission&rdquo; button up front and a contact form with a project type picker.</li>
+                    <li><b>Why Framer</b> Fast to launch, responsive, and the artist can update the work without a developer.</li>
+                  </ul>
+                  <div class="ws-kpis">
+                    <div><b>5</b><span>Page types</span></div>
+                    <div><b>5</b><span>Sample projects</span></div>
+                  </div>
+                  <p class="ws-role"><span>Role</span> Design and Framer build</p>
+                  <div class="ws-tags"><span>Framer</span><span>UI design</span><span>Responsive</span><span>Bricolage Grotesque</span><span>Inter</span></div>
+                  <div class="ws-inline wd-shots">
+                    <img src="images/miravale-home.webp" alt="Mira Vale Home page" loading="lazy" />
+                <img src="images/miravale-work.webp" alt="Mira Vale Work page" loading="lazy" />
+                <img src="images/miravale-project.webp" alt="Mira Vale Project page" loading="lazy" />
+                  </div>
+                  <div class="ws-ctas">
+                    <a class="ws-cta" href="https://diverse-guides-198527.framer.app/" target="_blank" rel="noopener noreferrer">View live site &#8599;</a>
+                  </div>
                 </div>
               </div>
-              <button type="button" class="mf-fan" onClick="{{ openEvCompanion }}" aria-label="View all EV Companion screens">
-                <span class="mf-phone mf-p1"><img src="images/evcompanion-calculate.png" alt="EV Companion Calculate hub" loading="lazy" /></span>
-                <span class="mf-phone mf-p2"><img src="images/evcompanion-home.png" alt="EV Companion home" loading="lazy" /></span>
-                <span class="mf-phone mf-p3"><img src="images/evcompanion-compare.png" alt="EV Companion EV vs fuel comparison" loading="lazy" /></span>
-                <span class="mf-hint">4 screens &#8599;</span>
-              </button>
-            </div>
 
-            <!-- App 3: DocFlow -->
-            <div class="mf-row" id="docflow">
-              <div class="mf-txt">
-                <div class="ws-meta">
-                  <span class="ws-num">03 / 03</span>
-                  <span class="ws-chip">Document tools &middot; Android</span>
-                  <span class="ws-badge" style="background:#B85520;">Ongoing</span>
-                </div>
-                <h3 class="ws-title">DocFlow</h3>
-                <p class="ws-lede">An offline Android app that converts, reads, edits and scans PDF, Word and PowerPoint files, often without opening it, and never uploads a file.</p>
-                <ul class="ws-points">
-                  <li><b>Problem</b> Converting on a phone means a separate app, hunting for the file and sitting through ads, and many converters upload private documents.</li>
-                  <li><b>Popup converter</b> Share a file or select text in any app and a small panel offers the right tools. Also on a Quick Settings tile and home-screen shortcuts.</li>
-                  <li><b>14 offline tools</b> Merge, split, compress, AES-256 lock and unlock, rotate, and conversions between PDF, images, text, Word and PowerPoint.</li>
-                  <li><b>Viewer and editor</b> Opens PDF, Word, PowerPoint, images and text. Sign, annotate and rearrange PDFs, and edit text in place in real .docx and .pptx files.</li>
-                  <li><b>Scanner</b> Camera scanning with edge detection or gallery photos, exported to PDF or Word.</li>
-                  <li><b>Next</b> Ongoing. The Play Store build is ready, not yet published.</li>
-                </ul>
-                <div class="ws-kpis">
-                  <div><b>0</b><span>Internet permissions</span></div>
-                  <div><b>16/16</b><span>On-device checks passing</span></div>
-                </div>
-                <p class="ws-role"><span>Type</span> Own product <span>&middot;</span> <i class="ws-date">24&ndash;29 Nov 2026, 6 days</i></p>
-                <div class="ws-tags"><span>Kotlin</span><span>Jetpack Compose</span><span>Material 3</span><span>PdfBox-Android</span><span>ML Kit Document Scanner</span><span>Custom OOXML reader/writer</span><span>Haze</span><span>R8</span></div>
-                <div class="ws-ctas">
-                  <button type="button" class="ws-cta" onClick="{{ openDocflow }}">View screens</button>
+              <div class="ws-stage">
+                <div class="ws-stage-inner">
+                  <a class="ws-browser" href="https://diverse-guides-198527.framer.app/" target="_blank" rel="noopener noreferrer" aria-label="Open the Mira Vale site">
+                    <span class="ws-bar"><i></i><i></i><i></i><span class="ws-url">{{ mvUrl }}</span></span>
+                    <div class="ws-screen">
+                    <img data-on="{{ mvOn0 }}" src="images/miravale-home.webp" alt="Mira Vale Home page" loading="lazy" />
+                    <img data-on="{{ mvOn1 }}" src="images/miravale-work.webp" alt="Mira Vale Work page" loading="lazy" />
+                    <img data-on="{{ mvOn2 }}" src="images/miravale-project.webp" alt="Mira Vale Project page" loading="lazy" />
+                    <img data-on="{{ mvOn3 }}" src="images/miravale-about.webp" alt="Mira Vale About page" loading="lazy" />
+                    <img data-on="{{ mvOn4 }}" src="images/miravale-contact.webp" alt="Mira Vale Contact page" loading="lazy" />
+                    </div>
+                  </a>
+                  <div class="ws-progress">
+                  <button type="button" data-on="{{ mvOn0 }}" onClick="{{ mvGo0 }}" aria-label="Show Home page"><i></i><span>Home</span></button>
+                  <button type="button" data-on="{{ mvOn1 }}" onClick="{{ mvGo1 }}" aria-label="Show Work page"><i></i><span>Work</span></button>
+                  <button type="button" data-on="{{ mvOn2 }}" onClick="{{ mvGo2 }}" aria-label="Show Project page"><i></i><span>Project</span></button>
+                  <button type="button" data-on="{{ mvOn3 }}" onClick="{{ mvGo3 }}" aria-label="Show About page"><i></i><span>About</span></button>
+                  <button type="button" data-on="{{ mvOn4 }}" onClick="{{ mvGo4 }}" aria-label="Show Contact page"><i></i><span>Contact</span></button>
+                  </div>
                 </div>
               </div>
-              <button type="button" class="mf-fan" onClick="{{ openDocflow }}" aria-label="View all DocFlow screens">
-                <span class="mf-phone mf-p1"><img src="images/docflow-slides.webp" alt="DocFlow editing PowerPoint slides" loading="lazy" /></span>
-                <span class="mf-phone mf-p2"><img src="images/docflow-tools.webp" alt="DocFlow tools screen" loading="lazy" /></span>
-                <span class="mf-phone mf-p3"><img src="images/docflow-word.webp" alt="DocFlow reading a Word document" loading="lazy" /></span>
-                <span class="mf-hint">4 screens &#8599;</span>
-              </button>
             </div>
-
           </div>
         </section>
 
@@ -3094,7 +3424,7 @@
             <div>
               <div
                 style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:rgba(255,255,255,.8);margin-bottom:14px;">
-                04 / AI ENGINEERING</div>
+                03 / AI ENGINEERING</div>
               <h2
                 style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(46px,9vw,168px);line-height:.82;letter-spacing:-.02em;margin:0;color:var(--card);text-transform:uppercase;">
                 AI Engineering</h2>
@@ -3177,7 +3507,7 @@
             <div>
               <div
                 style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:rgba(var(--ink-rgb),.55);margin-bottom:14px;">
-                05 / PROCESS</div>
+                04 / PROCESS</div>
               <h2
                 style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(46px,9vw,168px);line-height:.82;letter-spacing:-.02em;margin:0;color:var(--ink);text-transform:uppercase;">
                 How I work</h2>
@@ -3265,7 +3595,7 @@
             <div>
               <div
                 style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:rgba(var(--ink-rgb),.55);margin-bottom:14px;">
-                06 / WHY ME</div>
+                05 / WHY ME</div>
               <h2
                 style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(46px,9vw,168px);line-height:.82;letter-spacing:-.02em;margin:0;color:var(--ink);text-transform:uppercase;">
                 Why work<br />with me</h2>
@@ -3355,7 +3685,7 @@
             <div>
               <div
                 style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:rgba(var(--ink-rgb),.55);margin-bottom:14px;">
-                07 / ABOUT</div>
+                06 / ABOUT</div>
               <h2
                 style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(42px,6.4vw,120px);line-height:.84;letter-spacing:-.02em;margin:0 0 22px;color:var(--ink);text-transform:uppercase;">
                 About me</h2>
@@ -3431,7 +3761,7 @@
             <div>
               <div
                 style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;color:rgba(var(--ink-rgb),.55);margin-bottom:14px;">
-                08 / START</div>
+                07 / START</div>
               <h2
                 style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(42px,7vw,130px);line-height:.82;letter-spacing:-.02em;margin:0 0 20px;color:var(--ink);text-transform:uppercase;">
                 Have an idea<br />or problem?</h2>
@@ -3617,7 +3947,7 @@
   </x-dc>
   <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { name: '', email: '', type: '', brief: '', budget: '', timeline: '', sent: false, submitting: false, error: null, gallery: null, designX: '0px', designProgress: 0, activeProject: 0, demoOpen: false };
+  state = { name: '', email: '', type: '', brief: '', budget: '', timeline: '', sent: false, submitting: false, error: null, gallery: null, designX: '0px', designProgress: 0, activeProject: 0, demoOpen: false, activeTab: 0, mvShot: 0 };
 
   constructor(props) {
     super(props);
@@ -3693,6 +4023,14 @@ class Component extends DCLogic {
         const r = el.getBoundingClientRect();
         if (r.bottom > 0 && r.top < window.innerHeight) el.play().catch(() => {});
       });
+    });
+  }
+
+  setTab(i) {
+    if (i === this.state.activeTab) return;
+    this.setState({ activeTab: i }, () => {
+      const bar = document.querySelector('#work .work-tabs');
+      if (bar && bar.getBoundingClientRect().top < 0) bar.scrollIntoView({ block: 'start' });
     });
   }
 
@@ -3927,10 +4265,28 @@ class Component extends DCLogic {
       story['wsDone' + i] = i <= ap ? '1' : '0';
       story['wsGo' + i] = () => this.goStory(i);
     }
+    const MV_URLS = ['miravale.framer', 'miravale.framer/work', 'miravale.framer/work/night-market', 'miravale.framer/about', 'miravale.framer/contact'];
+    const mv = {};
+    MV_URLS.forEach((u, i) => {
+      mv['mvOn' + i] = this.state.mvShot === i ? '1' : '0';
+      mv['mvGo' + i] = () => this.setState({ mvShot: i });
+    });
     return {
+      ...mv,
+      mvUrl: MV_URLS[this.state.mvShot],
       capScroll: this.capScroll,
       designX: this.state.designX,
       designProgress: this.state.designProgress,
+      // My Work tabs
+      tab0: this.state.activeTab === 0 ? '1' : '0',
+      tab1: this.state.activeTab === 1 ? '1' : '0',
+      tab2: this.state.activeTab === 2 ? '1' : '0',
+      tabSel0: this.state.activeTab === 0 ? 'true' : 'false',
+      tabSel1: this.state.activeTab === 1 ? 'true' : 'false',
+      tabSel2: this.state.activeTab === 2 ? 'true' : 'false',
+      goTab0: () => this.setTab(0),
+      goTab1: () => this.setTab(1),
+      goTab2: () => this.setTab(2),
       // Web applications: sticky scroll story
       ...story,
       wsUrl: WS_URLS[ap] || WS_URLS[0],
