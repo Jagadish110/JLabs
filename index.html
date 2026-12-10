@@ -2464,6 +2464,12 @@
           display: block;
         }
 
+        .wd-case + .wd-case {
+          margin-top: clamp(10px, 2vw, 30px);
+          padding-top: clamp(40px, 5vw, 80px);
+          border-top: 1px dashed rgba(var(--ink-rgb), .16);
+        }
+
         .wd-case .ws-step {
           min-height: 0;
           justify-content: flex-start;
@@ -3057,7 +3063,7 @@
           <div class="work-tabs" role="tablist" aria-label="Work categories">
             <button type="button" class="work-tab" role="tab" aria-selected="{{ tabSel0 }}" onClick="{{ goTab0 }}">Web Applications<span class="work-tab-count">04</span></button>
             <button type="button" class="work-tab" role="tab" aria-selected="{{ tabSel1 }}" onClick="{{ goTab1 }}">Android Apps<span class="work-tab-count">03</span></button>
-            <button type="button" class="work-tab" role="tab" aria-selected="{{ tabSel2 }}" onClick="{{ goTab2 }}">Web Design<span class="work-tab-count">01</span></button>
+            <button type="button" class="work-tab" role="tab" aria-selected="{{ tabSel2 }}" onClick="{{ goTab2 }}">Web Design<span class="work-tab-count">02</span></button>
           </div>
 
           <!-- Panel 1: Web applications -->
@@ -3356,12 +3362,70 @@
               </div>
             </div>
             </div>
+            <!-- Case study: Casa Marea (concept) -->
+            <div class="ws wd-case" id="casamarea">
+              <div class="ws-steps">
+                <div class="ws-step" data-on="1">
+                  <div class="ws-meta">
+                    <span class="ws-num">01 / 02</span>
+                    <span class="ws-chip">Villa booking site &middot; Framer</span>
+                    <span class="ws-badge" style="background:#B85520;">Concept project</span>
+                  </div>
+                  <h3 class="ws-title">Casa Marea</h3>
+                  <p class="ws-lede">A one-page site for a private pool villa that lets guests explore the property and send a booking enquiry in a few taps.</p>
+                  <ul class="ws-points">
+                    <li><b>Brief</b> Show a whole villa online, from the pool to every room, and turn visitors into direct bookings without a booking platform.</li>
+                    <li><b>3D tour</b> An interactive model of the villa that guests can rotate, with a day and night switch to see the pool and windows lit up.</li>
+                    <li><b>Rooms</b> An interiors gallery, room cards and a grid of amenities, from the pool to power backup.</li>
+                    <li><b>Booking</b> Pick check-in, check-out and guests for a price estimate, then the enquiry opens in WhatsApp with the details already written.</li>
+                    <li><b>Look</b> Warm sunset tones, Cormorant Garamond headlines and Manrope body text.</li>
+                  </ul>
+                  <div class="ws-kpis">
+                    <div><b>3D</b><span>Interactive villa tour</span></div>
+                    <div><b>1-tap</b><span>WhatsApp enquiry</span></div>
+                  </div>
+                  <p class="ws-role"><span>Role</span> Design and Framer build</p>
+                  <div class="ws-tags"><span>Framer</span><span>UI design</span><span>3D</span><span>Responsive</span><span>Cormorant Garamond</span><span>Manrope</span></div>
+                  <div class="ws-inline wd-shots">
+                    <img src="images/casamarea-home.webp" alt="Casa Marea Home section" loading="lazy" />
+                    <img src="images/casamarea-tour.webp" alt="Casa Marea 3D tour section" loading="lazy" />
+                    <img src="images/casamarea-interiors.webp" alt="Casa Marea Interiors section" loading="lazy" />
+                  </div>
+                  <div class="ws-ctas">
+                    <a class="ws-cta" href="https://active-meeting-612196.framer.app/" target="_blank" rel="noopener noreferrer">View live site &#8599;</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ws-stage">
+                <div class="ws-stage-inner">
+                  <a class="ws-browser" href="https://active-meeting-612196.framer.app/" target="_blank" rel="noopener noreferrer" aria-label="Open the Casa Marea site">
+                    <span class="ws-bar"><i></i><i></i><i></i><span class="ws-url">{{ cmUrl }}</span></span>
+                    <div class="ws-screen">
+                    <img data-on="{{ cmOn0 }}" src="images/casamarea-home.webp" alt="Casa Marea Home section" loading="lazy" />
+                    <img data-on="{{ cmOn1 }}" src="images/casamarea-tour.webp" alt="Casa Marea 3D tour section" loading="lazy" />
+                    <img data-on="{{ cmOn2 }}" src="images/casamarea-interiors.webp" alt="Casa Marea Interiors section" loading="lazy" />
+                    <img data-on="{{ cmOn3 }}" src="images/casamarea-rooms.webp" alt="Casa Marea Rooms section" loading="lazy" />
+                    <img data-on="{{ cmOn4 }}" src="images/casamarea-day.webp" alt="Casa Marea A day here section" loading="lazy" />
+                    </div>
+                  </a>
+                  <div class="ws-progress">
+                  <button type="button" data-on="{{ cmOn0 }}" onClick="{{ cmGo0 }}" aria-label="Show Home"><i></i><span>Home</span></button>
+                  <button type="button" data-on="{{ cmOn1 }}" onClick="{{ cmGo1 }}" aria-label="Show 3D tour"><i></i><span>3D tour</span></button>
+                  <button type="button" data-on="{{ cmOn2 }}" onClick="{{ cmGo2 }}" aria-label="Show Interiors"><i></i><span>Interiors</span></button>
+                  <button type="button" data-on="{{ cmOn3 }}" onClick="{{ cmGo3 }}" aria-label="Show Rooms"><i></i><span>Rooms</span></button>
+                  <button type="button" data-on="{{ cmOn4 }}" onClick="{{ cmGo4 }}" aria-label="Show A day here"><i></i><span>A day here</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <!-- Case study: Mira Vale (concept) -->
             <div class="ws wd-case" id="miravale">
               <div class="ws-steps">
                 <div class="ws-step" data-on="1">
                   <div class="ws-meta">
-                    <span class="ws-num">01 / 01</span>
+                    <span class="ws-num">02 / 02</span>
                     <span class="ws-chip">Illustrator portfolio &middot; Framer</span>
                     <span class="ws-badge" style="background:#B85520;">Concept project</span>
                   </div>
@@ -3947,7 +4011,7 @@
   </x-dc>
   <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { name: '', email: '', type: '', brief: '', budget: '', timeline: '', sent: false, submitting: false, error: null, gallery: null, designX: '0px', designProgress: 0, activeProject: 0, demoOpen: false, activeTab: 0, mvShot: 0 };
+  state = { name: '', email: '', type: '', brief: '', budget: '', timeline: '', sent: false, submitting: false, error: null, gallery: null, designX: '0px', designProgress: 0, activeProject: 0, demoOpen: false, activeTab: 0, mvShot: 0, cmShot: 0 };
 
   constructor(props) {
     super(props);
@@ -4271,8 +4335,14 @@ class Component extends DCLogic {
       mv['mvOn' + i] = this.state.mvShot === i ? '1' : '0';
       mv['mvGo' + i] = () => this.setState({ mvShot: i });
     });
+    const CM_URLS = ['casamarea.framer', 'casamarea.framer/#tour', 'casamarea.framer/#inside', 'casamarea.framer/#rooms', 'casamarea.framer/#day'];
+    CM_URLS.forEach((u, i) => {
+      mv['cmOn' + i] = this.state.cmShot === i ? '1' : '0';
+      mv['cmGo' + i] = () => this.setState({ cmShot: i });
+    });
     return {
       ...mv,
+      cmUrl: CM_URLS[this.state.cmShot],
       mvUrl: MV_URLS[this.state.mvShot],
       capScroll: this.capScroll,
       designX: this.state.designX,
