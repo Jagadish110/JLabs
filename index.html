@@ -2367,7 +2367,7 @@
         @media (max-width: 640px) {
           .work-tabs {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 6px;
           }
 
@@ -2505,6 +2505,63 @@
 
         @media (max-width: 640px) {
           .wd-group b { width: 100%; }
+        }
+
+        /* screenshots that start right at the top: leave room for the notch */
+        .mf-phone.mf-inset img {
+          box-sizing: border-box;
+          padding-top: 15%;
+        }
+
+        /* highlighted status callout on an app card */
+        .mf-callout {
+          display: flex;
+          align-items: flex-start;
+          gap: 12px;
+          padding: 14px 16px;
+          border-radius: 14px;
+          background: rgba(27, 122, 62, .08);
+          border: 1px solid rgba(27, 122, 62, .35);
+          max-width: 520px;
+          box-sizing: border-box;
+        }
+
+        .mf-callout-dot {
+          flex: none;
+          width: 10px;
+          height: 10px;
+          margin-top: 4px;
+          border-radius: 50%;
+          background: #1B7A3E;
+          box-shadow: 0 0 0 0 rgba(27, 122, 62, .5);
+          animation: calloutPulse 2s ease-out infinite;
+        }
+
+        .mf-callout b {
+          display: block;
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 11px;
+          letter-spacing: .12em;
+          text-transform: uppercase;
+          color: #1B7A3E;
+        }
+
+        .mf-callout span {
+          display: block;
+          margin-top: 4px;
+          font-size: 13.5px;
+          line-height: 1.45;
+          color: rgba(var(--ink-rgb), .7);
+        }
+
+        @keyframes calloutPulse {
+          0% { box-shadow: 0 0 0 0 rgba(27, 122, 62, .45); }
+          70% { box-shadow: 0 0 0 10px rgba(27, 122, 62, 0); }
+          100% { box-shadow: 0 0 0 0 rgba(27, 122, 62, 0); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .mf-callout-dot { animation: none; }
         }
 
         /* ---------- phone-frame video + demo player ---------- */
@@ -2754,7 +2811,7 @@
                 <div>
                   <div
                     style="font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:clamp(30px,3vw,44px);line-height:.9;color:#C93E07;">
-                    03</div>
+                    04</div>
                   <div
                     style="font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.5);text-transform:uppercase;margin-top:6px;">
                     Mobile apps</div>
@@ -3059,14 +3116,15 @@
             </div>
             <p
               style="margin:0;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;color:rgba(var(--ink-rgb),.6);text-transform:uppercase;">
-              Web apps, Android apps &amp; UI design</p>
+              Web apps, Android apps, web &amp; app design</p>
           </div>
 
           <!-- Tabs -->
           <div class="work-tabs" role="tablist" aria-label="Work categories">
             <button type="button" class="work-tab" role="tab" aria-selected="{{ tabSel0 }}" onClick="{{ goTab0 }}">Web Applications<span class="work-tab-count">04</span></button>
-            <button type="button" class="work-tab" role="tab" aria-selected="{{ tabSel1 }}" onClick="{{ goTab1 }}">Android Apps<span class="work-tab-count">03</span></button>
+            <button type="button" class="work-tab" role="tab" aria-selected="{{ tabSel1 }}" onClick="{{ goTab1 }}">Android Apps<span class="work-tab-count">04</span></button>
             <button type="button" class="work-tab" role="tab" aria-selected="{{ tabSel2 }}" onClick="{{ goTab2 }}">Web Design<span class="work-tab-count">02</span></button>
+            <button type="button" class="work-tab" role="tab" aria-selected="{{ tabSel3 }}" onClick="{{ goTab3 }}">App Design<span class="work-tab-count">01</span></button>
           </div>
 
           <!-- Panel 1: Web applications -->
@@ -3226,7 +3284,7 @@
               <div class="mf-row" id="proteinix">
                 <div class="mf-txt">
                   <div class="ws-meta">
-                    <span class="ws-num">01 / 03</span>
+                    <span class="ws-num">01 / 04</span>
                     <span class="ws-chip">Health and nutrition &middot; Android</span>
                     <span class="ws-badge" style="background:#B85520;">In development</span>
                   </div>
@@ -3263,7 +3321,7 @@
               <div class="mf-row mf-rev" id="evcompanion">
                 <div class="mf-txt">
                   <div class="ws-meta">
-                    <span class="ws-num">02 / 03</span>
+                    <span class="ws-num">02 / 04</span>
                     <span class="ws-chip">EV tools &middot; Android</span>
                     <span class="ws-badge" style="background:#B85520;">In development</span>
                   </div>
@@ -3295,42 +3353,80 @@
                 </button>
               </div>
 
-              <!-- App 3: DocFlow -->
-              <div class="mf-row" id="docflow">
+              <!-- App 3: PaperSeal -->
+              <div class="mf-row" id="paperseal">
                 <div class="mf-txt">
                   <div class="ws-meta">
-                    <span class="ws-num">03 / 03</span>
-                    <span class="ws-chip">Document tools &middot; Android</span>
+                    <span class="ws-num">03 / 04</span>
+                    <span class="ws-chip">Offline document toolkit &middot; Android</span>
                     <span class="ws-badge" style="background:#B85520;">Ongoing</span>
                   </div>
-                  <h3 class="ws-title">DocFlow</h3>
-                  <p class="ws-lede">An offline Android app that converts, reads, edits and scans PDF, Word and PowerPoint files, often without opening it, and never uploads a file.</p>
+                  <h3 class="ws-title">PaperSeal</h3>
+                  <p class="ws-lede">Your files, handled privately: an offline Android toolkit that opens, edits and converts PDF, Word and PowerPoint, and never uploads a file.</p>
                   <ul class="ws-points">
                     <li><b>Problem</b> Converting on a phone means a separate app, hunting for the file and sitting through ads, and many converters upload private documents.</li>
-                    <li><b>Popup converter</b> Share a file or select text in any app and a small panel offers the right tools. Also on a Quick Settings tile and home-screen shortcuts.</li>
-                    <li><b>14 offline tools</b> Merge, split, compress, AES-256 lock and unlock, rotate, and conversions between PDF, images, text, Word and PowerPoint.</li>
-                    <li><b>Viewer and editor</b> Opens PDF, Word, PowerPoint, images and text. Sign, annotate and rearrange PDFs, and edit text in place in real .docx and .pptx files.</li>
-                    <li><b>Scanner</b> Camera scanning with edge detection or gallery photos, exported to PDF or Word.</li>
+                    <li><b>19 offline tools</b> Redact, merge, split, compress, sign, lock and convert between PDF, images, text, Word and PowerPoint, all on the device.</li>
+                    <li><b>Redact</b> Find Aadhaar, PAN, phone numbers and emails, or drag over anything, then black it out for good.</li>
+                    <li><b>Popup converter</b> Share a file or select text in any app and a small panel offers the right tools.</li>
+                    <li><b>Viewer and editor</b> Opens PDF, Word, PowerPoint, images and text, with recent files, favourites and a document scanner.</li>
                     <li><b>Next</b> Ongoing. The Play Store build is ready, not yet published.</li>
                   </ul>
                   <div class="ws-kpis">
                     <div><b>0</b><span>Internet permissions</span></div>
-                    <div><b>16/16</b><span>On-device checks passing</span></div>
+                    <div><b>19</b><span>On-device tools, no account</span></div>
                   </div>
-                  <p class="ws-role"><span>Type</span> Own product <span>&middot;</span> <i class="ws-date">24&ndash;29 Nov 2026, 6 days</i></p>
-                  <div class="ws-tags"><span>Kotlin</span><span>Jetpack Compose</span><span>Material 3</span><span>PdfBox-Android</span><span>ML Kit Document Scanner</span><span>Custom OOXML reader/writer</span><span>Haze</span><span>R8</span></div>
+                  <p class="ws-role"><span>Type</span> Own product <span>&middot;</span> <i class="ws-date">Started Nov 2026</i></p>
+                  <div class="ws-tags"><span>Kotlin</span><span>Jetpack Compose</span><span>Material 3</span><span>PdfBox-Android</span><span>ML Kit Document Scanner</span><span>Custom OOXML reader/writer</span><span>R8</span></div>
                   <div class="ws-ctas">
-                    <button type="button" class="ws-cta" onClick="{{ openDocflow }}">View screens</button>
+                    <button type="button" class="ws-cta" onClick="{{ openPaperseal }}">View screens</button>
                   </div>
                 </div>
-                <button type="button" class="mf-fan" onClick="{{ openDocflow }}" aria-label="View all DocFlow screens">
-                  <span class="mf-phone mf-p1"><img src="images/docflow-slides.webp" alt="DocFlow editing PowerPoint slides" loading="lazy" /></span>
-                  <span class="mf-phone mf-p2"><img src="images/docflow-tools.webp" alt="DocFlow tools screen" loading="lazy" /></span>
-                  <span class="mf-phone mf-p3"><img src="images/docflow-word.webp" alt="DocFlow reading a Word document" loading="lazy" /></span>
-                  <span class="mf-hint">4 screens &#8599;</span>
+                <button type="button" class="mf-fan" onClick="{{ openPaperseal }}" aria-label="View all PaperSeal screens">
+                  <span class="mf-phone mf-p1 mf-inset"><img src="images/paperseal-tools.webp" alt="PaperSeal tools screen" loading="lazy" style="background:#131316;" /></span>
+                  <span class="mf-phone mf-p2 mf-inset"><img src="images/paperseal-home.webp" alt="PaperSeal home screen" loading="lazy" style="background:#131316;" /></span>
+                  <span class="mf-phone mf-p3 mf-inset"><img src="images/paperseal-redact.webp" alt="PaperSeal redact screen" loading="lazy" style="background:#131316;" /></span>
+                  <span class="mf-hint">3 screens &#8599;</span>
                 </button>
               </div>
 
+              <!-- App 4: Localty -->
+              <div class="mf-row mf-rev" id="localty-app">
+                <div class="mf-txt">
+                  <div class="ws-meta">
+                    <span class="ws-num">04 / 04</span>
+                    <span class="ws-chip">Hyperlocal delivery &middot; Android</span>
+                    <span class="ws-badge" style="background:#1B7A3E;">Closed testing</span>
+                  </div>
+                  <h3 class="ws-title">Localty</h3>
+                  <p class="ws-lede">Food and groceries from the shops on your street, at counter prices, with 0% commission for shops and pay on delivery.</p>
+                  <div class="mf-callout">
+                    <span class="mf-callout-dot"></span>
+                    <div><b>Live on Google Play &middot; Closed testing</b><span>Being tested by early users before the public launch.</span></div>
+                  </div>
+                  <ul class="ws-points">
+                    <li><b>Customers</b> Order food or switch to groceries and daily essentials in one tap, with ratings, favourites and one-tap add on every dish.</li>
+                    <li><b>Counter prices</b> The same price as at the shop counter, no platform fee, and cash on delivery.</li>
+                    <li><b>Shops</b> 0% commission, so restaurants and kirana shops keep every rupee of each order.</li>
+                    <li><b>Three modes</b> Order, sell or deliver in one app; local riders can sign up to deliver.</li>
+                  </ul>
+                  <div class="ws-kpis">
+                    <div><b>0%</b><span>Commission for shops</span></div>
+                    <div><b>&#8377;0</b><span>Platform fee for you</span></div>
+                  </div>
+                  <p class="ws-role"><span>Role</span> Co-founder and full-stack developer</p>
+                  <div class="ws-tags"><span>React Native (Expo)</span><span>TypeScript</span><span>Fastify</span><span>PostgreSQL (Supabase)</span></div>
+                  <div class="ws-ctas">
+                    <button type="button" class="ws-cta" onClick="{{ openLocaltyApp }}">View screens</button>
+                    <a class="ws-cta ws-ghost" href="https://www.localty.in/" target="_blank" rel="noopener noreferrer">Visit localty.in &#8599;</a>
+                  </div>
+                </div>
+                <button type="button" class="mf-fan" onClick="{{ openLocaltyApp }}" aria-label="View all Localty app screens">
+                  <span class="mf-phone mf-p1 mf-inset"><img style="background:#fff0e5;" src="images/localty-app-home.webp" alt="Localty app welcome screen" loading="lazy" /></span>
+                  <span class="mf-phone mf-p2 mf-inset"><img style="background:#fff4f3;" src="images/localty-app-browse.webp" alt="Localty app home with restaurants" loading="lazy" /></span>
+                  <span class="mf-phone mf-p3 mf-inset"><img style="background:#fdf6ed;" src="images/localty-app-menu.webp" alt="Localty app popular menu items" loading="lazy" /></span>
+                  <span class="mf-hint">3 screens &#8599;</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -3480,6 +3576,47 @@
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+          <!-- Panel 4: App design -->
+          <div class="work-panel" id="app-design" role="tabpanel" data-on="{{ tab3 }}">
+            <div class="mf">
+
+              <!-- App design 1: Kosh -->
+              <div class="mf-row" id="kosh">
+                <div class="mf-txt">
+                  <div class="ws-meta">
+                    <span class="ws-num">01 / 01</span>
+                    <span class="ws-chip">Fintech &middot; iOS &amp; Android</span>
+                    <span class="ws-badge" style="background:#B85520;">UI/UX case study</span>
+                  </div>
+                  <h3 class="ws-title">Kosh</h3>
+                  <p class="ws-lede">An AI money coach for your first salary. Kosh reads every UPI payment and answers money questions in plain words, so &ldquo;Can I afford Goa?&rdquo; gets a real plan, not a pie chart.</p>
+                  <ul class="ws-points">
+                    <li><b>Onboarding</b> &ldquo;Your money, finally talking back&rdquo;, with a real question and answer shown before sign-up.</li>
+                    <li><b>Home</b> Balance across bank accounts, a &ldquo;Kosh noticed&rdquo; nudge on spending, and recent UPI payments.</li>
+                    <li><b>AI Coach</b> A chat that turns &ldquo;Can I afford a Goa trip in March?&rdquo; into a savings plan you can start as a goal.</li>
+                    <li><b>Insights</b> A monthly budget ring by category and the last 7 days, with a tip on weekend spending.</li>
+                    <li><b>Goals</b> Progress on every goal, plus a suggestion to move money and stay on track.</li>
+                  </ul>
+                  <div class="ws-kpis">
+                    <div><b>5</b><span>Core screens, clickable</span></div>
+                    <div><b>1</b><span>UI for iOS and Android</span></div>
+                  </div>
+                  <p class="ws-role"><span>Role</span> Product and UI design</p>
+                  <div class="ws-tags"><span>UI/UX design</span><span>Fintech</span><span>Conversational AI</span><span>Dark UI</span><span>Space Grotesk</span><span>Inter</span></div>
+                  <div class="ws-ctas">
+                    <button type="button" class="ws-cta" onClick="{{ openKosh }}">View all screens</button>
+                  </div>
+                </div>
+                <button type="button" class="mf-fan" onClick="{{ openKosh }}" aria-label="View all Kosh screens">
+                  <span class="mf-phone mf-p1 mf-inset"><img src="images/kosh-coach.webp" alt="Kosh AI coach screen" loading="lazy" style="background:#0D0E0B;" /></span>
+                  <span class="mf-phone mf-p2 mf-inset"><img src="images/kosh-home.webp" alt="Kosh home screen" loading="lazy" style="background:#0D0E0B;" /></span>
+                  <span class="mf-phone mf-p3 mf-inset"><img src="images/kosh-insights.webp" alt="Kosh insights screen" loading="lazy" style="background:#0D0E0B;" /></span>
+                  <span class="mf-hint">5 screens &#8599;</span>
+                </button>
+              </div>
+
             </div>
           </div>
         </section>
@@ -4288,15 +4425,36 @@ class Component extends DCLogic {
           ['images/evcompanion-compare.png', 'EV vs petrol savings']
         ]
       },
-      docflow: {
-        kicker: '03 / OFFLINE DOCUMENT APP',
-        title: 'DocFlow',
-        h: '46vh', ar: '5/3',
+      localtyapp: {
+        kicker: '04 / HYPERLOCAL DELIVERY APP \u00b7 CLOSED TESTING',
+        title: 'Localty',
+        h: '72vh', ar: '4/5',
         shots: [
-          ['images/docflow-hero.webp', 'Convert, read and edit documents, nothing uploaded'],
-          ['images/docflow-word-feature.webp', 'Word, edited offline'],
-          ['images/docflow-slides-feature.webp', 'PowerPoint, previewed and edited'],
-          ['images/docflow-tools-feature.webp', '14 tools, two taps from any app']
+          ['images/localty-app-home-promo.webp', 'Eat local. Live better.'],
+          ['images/localty-app-browse-promo.webp', 'Counter prices, no mark-up'],
+          ['images/localty-app-menu-promo.webp', 'See it. Love it. Add it.']
+        ]
+      },
+      kosh: {
+        kicker: 'APP DESIGN \u00b7 UI/UX CASE STUDY',
+        title: 'Kosh',
+        h: '70vh', ar: '390/844',
+        shots: [
+          ['images/kosh-onboarding.webp', 'Onboarding'],
+          ['images/kosh-home.webp', 'Home'],
+          ['images/kosh-coach.webp', 'AI coach'],
+          ['images/kosh-insights.webp', 'Insights'],
+          ['images/kosh-goals.webp', 'Goals']
+        ]
+      },
+      paperseal: {
+        kicker: '03 / OFFLINE DOCUMENT TOOLKIT',
+        title: 'PaperSeal',
+        h: '60vh', ar: '4/3',
+        shots: [
+          ['images/paperseal-home-promo.webp', 'Your files. Handled privately.'],
+          ['images/paperseal-tools-promo.webp', '19 tools. Zero uploads.'],
+          ['images/paperseal-redact-promo.webp', 'Black out private details.']
         ]
       },
       codesafe: {
@@ -4354,12 +4512,15 @@ class Component extends DCLogic {
       tab0: this.state.activeTab === 0 ? '1' : '0',
       tab1: this.state.activeTab === 1 ? '1' : '0',
       tab2: this.state.activeTab === 2 ? '1' : '0',
+      tab3: this.state.activeTab === 3 ? '1' : '0',
       tabSel0: this.state.activeTab === 0 ? 'true' : 'false',
       tabSel1: this.state.activeTab === 1 ? 'true' : 'false',
       tabSel2: this.state.activeTab === 2 ? 'true' : 'false',
+      tabSel3: this.state.activeTab === 3 ? 'true' : 'false',
       goTab0: () => this.setTab(0),
       goTab1: () => this.setTab(1),
       goTab2: () => this.setTab(2),
+      goTab3: () => this.setTab(3),
       // Web applications: sticky scroll story
       ...story,
       wsUrl: WS_URLS[ap] || WS_URLS[0],
@@ -4369,7 +4530,9 @@ class Component extends DCLogic {
       galleryShots: g ? g.shots.map(([src, label]) => ({ src, label, h: g.h, ar: g.ar })) : [],
       openProteinix: () => this.openGallery('proteinix'),
       openEvCompanion: () => this.openGallery('evcompanion'),
-      openDocflow: () => this.openGallery('docflow'),
+      openPaperseal: () => this.openGallery('paperseal'),
+      openKosh: () => this.openGallery('kosh'),
+      openLocaltyApp: () => this.openGallery('localtyapp'),
       openCodesafe: () => this.openGallery('codesafe'),
       closeGallery: () => this.closeGallery(),
       demoOpen: this.state.demoOpen,
