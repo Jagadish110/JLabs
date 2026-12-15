@@ -2464,6 +2464,29 @@
           display: block;
         }
 
+        .wd-swatches {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px 16px;
+        }
+
+        .wd-swatches span {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 10px;
+          letter-spacing: .06em;
+          color: rgba(var(--ink-rgb), .7);
+        }
+
+        .wd-swatches i {
+          width: 20px;
+          height: 20px;
+          border-radius: 6px;
+          border: 1px solid rgba(var(--ink-rgb), .16);
+        }
+
         .wd-case + .wd-case {
           margin-top: clamp(10px, 2vw, 30px);
           padding-top: clamp(40px, 5vw, 80px);
@@ -3123,7 +3146,7 @@
           <div class="work-tabs" role="tablist" aria-label="Work categories">
             <button type="button" class="work-tab" role="tab" aria-selected="{{ tabSel0 }}" onClick="{{ goTab0 }}">Web Applications<span class="work-tab-count">04</span></button>
             <button type="button" class="work-tab" role="tab" aria-selected="{{ tabSel1 }}" onClick="{{ goTab1 }}">Android Apps<span class="work-tab-count">04</span></button>
-            <button type="button" class="work-tab" role="tab" aria-selected="{{ tabSel2 }}" onClick="{{ goTab2 }}">Web Design<span class="work-tab-count">02</span></button>
+            <button type="button" class="work-tab" role="tab" aria-selected="{{ tabSel2 }}" onClick="{{ goTab2 }}">Web Design<span class="work-tab-count">03</span></button>
             <button type="button" class="work-tab" role="tab" aria-selected="{{ tabSel3 }}" onClick="{{ goTab3 }}">App Design<span class="work-tab-count">01</span></button>
           </div>
 
@@ -3461,12 +3484,75 @@
               </div>
             </div>
             </div>
+            <!-- Case study: Mossé Skin (concept) -->
+            <div class="ws wd-case" id="mosse">
+              <div class="ws-steps">
+                <div class="ws-step" data-on="1">
+                  <div class="ws-meta">
+                    <span class="ws-num">01 / 03</span>
+                    <span class="ws-chip">Skincare store &middot; Framer</span>
+                    <span class="ws-badge" style="background:#B85520;">Concept project</span>
+                  </div>
+                  <h3 class="ws-title">Mossé Skin</h3>
+                  <p class="ws-lede">An e-commerce store for a small-batch, barrier-first skincare brand, designed and built end to end in Framer.</p>
+                  <ul class="ws-points">
+                    <li><b>Challenge</b> Make a skincare store that feels hand-made, not template-made. The first draft looked like every other beauty site, so I dropped each pattern that caused it.</li>
+                    <li><b>One strong film</b> The homepage opens on a full-screen AI-generated film of the serum being applied, and ends with the ingredients popping in around the bottle.</li>
+                    <li><b>Colour</b> A 90/10 system: moss and cream carry 90% of every screen, and electric lilac marks only what people act on or should notice.</li>
+                    <li><b>Type</b> One family, General Sans, set tight from a 200 px headline down to 14 px labels.</li>
+                    <li><b>Voice</b> Calm and specific: doses, textures and steps instead of promises. &ldquo;Three formulas, nothing extra.&rdquo;</li>
+                  </ul>
+                  <div class="wd-swatches" role="list" aria-label="Brand colours">
+                    <span role="listitem"><i style="background:#22301F;"></i>Moss #22301F</span>
+                    <span role="listitem"><i style="background:#F3EEE6;"></i>Cream #F3EEE6</span>
+                    <span role="listitem"><i style="background:#B8A4FF;"></i>Lilac #B8A4FF</span>
+                  </div>
+                  <div class="ws-kpis">
+                    <div><b>4</b><span>Pages, desktop and phone</span></div>
+                    <div><b>90/10</b><span>Colour system</span></div>
+                  </div>
+                  <p class="ws-role"><span>Role</span> Brand direction, UI/UX, motion, Framer build</p>
+                  <div class="ws-tags"><span>Framer</span><span>Gemini video</span><span>ffmpeg</span><span>Cairo</span><span>General Sans</span></div>
+                  <div class="ws-inline wd-shots">
+                    <img src="images/mosse-home.webp" alt="Mossé Home screen" loading="lazy" />
+                    <img src="images/mosse-shop.webp" alt="Mossé Shop screen" loading="lazy" />
+                    <img src="images/mosse-product.webp" alt="Mossé Product screen" loading="lazy" />
+                  </div>
+                  <div class="ws-ctas">
+                    <a class="ws-cta" href="https://friendly-role-762285.framer.app/" target="_blank" rel="noopener noreferrer">View live site &#8599;</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ws-stage">
+                <div class="ws-stage-inner">
+                  <a class="ws-browser" href="https://friendly-role-762285.framer.app/" target="_blank" rel="noopener noreferrer" aria-label="Open the Mossé Skin site">
+                    <span class="ws-bar"><i></i><i></i><i></i><span class="ws-url">{{ msUrl }}</span></span>
+                    <div class="ws-screen">
+                      <img data-on="{{ msOn0 }}" src="images/mosse-home.webp" alt="Mossé Home screen" loading="lazy" />
+                      <img data-on="{{ msOn1 }}" src="images/mosse-ingredients.webp" alt="Mossé Ingredients screen" loading="lazy" />
+                      <img data-on="{{ msOn2 }}" src="images/mosse-shop.webp" alt="Mossé Shop screen" loading="lazy" />
+                      <img data-on="{{ msOn3 }}" src="images/mosse-product.webp" alt="Mossé Product screen" loading="lazy" />
+                      <img data-on="{{ msOn4 }}" src="images/mosse-bag.webp" alt="Mossé Bag screen" loading="lazy" />
+                    </div>
+                  </a>
+                  <div class="ws-progress">
+                    <button type="button" data-on="{{ msOn0 }}" onClick="{{ msGo0 }}" aria-label="Show Home"><i></i><span>Home</span></button>
+                    <button type="button" data-on="{{ msOn1 }}" onClick="{{ msGo1 }}" aria-label="Show Ingredients"><i></i><span>Ingredients</span></button>
+                    <button type="button" data-on="{{ msOn2 }}" onClick="{{ msGo2 }}" aria-label="Show Shop"><i></i><span>Shop</span></button>
+                    <button type="button" data-on="{{ msOn3 }}" onClick="{{ msGo3 }}" aria-label="Show Product"><i></i><span>Product</span></button>
+                    <button type="button" data-on="{{ msOn4 }}" onClick="{{ msGo4 }}" aria-label="Show Bag"><i></i><span>Bag</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <!-- Case study: Casa Marea (concept) -->
             <div class="ws wd-case" id="casamarea">
               <div class="ws-steps">
                 <div class="ws-step" data-on="1">
                   <div class="ws-meta">
-                    <span class="ws-num">01 / 02</span>
+                    <span class="ws-num">02 / 03</span>
                     <span class="ws-chip">Villa booking site &middot; Framer</span>
                     <span class="ws-badge" style="background:#B85520;">Concept project</span>
                   </div>
@@ -3524,7 +3610,7 @@
               <div class="ws-steps">
                 <div class="ws-step" data-on="1">
                   <div class="ws-meta">
-                    <span class="ws-num">02 / 02</span>
+                    <span class="ws-num">03 / 03</span>
                     <span class="ws-chip">Illustrator portfolio &middot; Framer</span>
                     <span class="ws-badge" style="background:#B85520;">Concept project</span>
                   </div>
@@ -4151,7 +4237,7 @@
   </x-dc>
   <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { name: '', email: '', type: '', brief: '', budget: '', timeline: '', sent: false, submitting: false, error: null, gallery: null, designX: '0px', designProgress: 0, activeProject: 0, demoOpen: false, activeTab: 0, mvShot: 0, cmShot: 0 };
+  state = { name: '', email: '', type: '', brief: '', budget: '', timeline: '', sent: false, submitting: false, error: null, gallery: null, designX: '0px', designProgress: 0, activeProject: 0, demoOpen: false, activeTab: 0, mvShot: 0, cmShot: 0, msShot: 0 };
 
   constructor(props) {
     super(props);
@@ -4501,8 +4587,14 @@ class Component extends DCLogic {
       mv['cmOn' + i] = this.state.cmShot === i ? '1' : '0';
       mv['cmGo' + i] = () => this.setState({ cmShot: i });
     });
+    const MS_URLS = ['mosse.framer', 'mosse.framer/#ingredients', 'mosse.framer/shop', 'mosse.framer/products/barrier-serum', 'mosse.framer/cart'];
+    MS_URLS.forEach((u, i) => {
+      mv['msOn' + i] = this.state.msShot === i ? '1' : '0';
+      mv['msGo' + i] = () => this.setState({ msShot: i });
+    });
     return {
       ...mv,
+      msUrl: MS_URLS[this.state.msShot],
       cmUrl: CM_URLS[this.state.cmShot],
       mvUrl: MV_URLS[this.state.mvShot],
       capScroll: this.capScroll,
