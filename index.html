@@ -2294,6 +2294,20 @@
           .mf-p3 { transform: translateX(58%) rotate(8deg) scale(.84); }
         }
 
+        /* Services row on phones: native swipe, one card at a time */
+        @media (max-width: 880px) {
+          .cap-row {
+            scroll-snap-type: x mandatory;
+            scroll-padding-inline: clamp(18px, 2.4vw, 44px);
+            overscroll-behavior-x: contain;
+          }
+
+          .cap-row > article { scroll-snap-align: start; }
+
+          /* looped copies only serve the desktop auto-scroll */
+          .cap-row > article[aria-hidden="true"] { display: none !important; }
+        }
+
         /* ---------- My Work tabs ---------- */
         .work-tabs {
           max-width: 1560px;
@@ -2928,7 +2942,7 @@
               From AI agents to full-stack platforms &mdash; I design, engineer and ship products that solve real
               business problems.</p>
           </div>
-          <div ref="{{ capScroll }}"
+          <div ref="{{ capScroll }}" class="cap-row"
             style="display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:0 clamp(18px,2.4vw,44px) 6px;">
 
             <!-- Card 1: AI Agents -->
@@ -4445,6 +4459,9 @@ class Component extends DCLogic {
   startMarquee() {
     const el = this.capScroll && this.capScroll.current;
     if (!el || this.reduced) return;
+    // Phones and touch screens swipe natively: auto-scroll fights the finger and kills momentum
+    const manual = window.matchMedia('(max-width: 880px), (hover: none)');
+    if (manual.matches) return;
     if (!el.dataset.looped) {
       const originals = Array.from(el.children);
       this.count = originals.length;
@@ -4475,7 +4492,7 @@ class Component extends DCLogic {
       const dt = Math.min(48, now - last);
       last = now;
       const h = half();
-      if (paused) pos = el.scrollLeft;
+      if (paused || manual.matches) pos = el.scrollLeft;
       else if (h > 2) {
         pos -= dt * 0.026;
         if (pos <= 0) pos += h;
