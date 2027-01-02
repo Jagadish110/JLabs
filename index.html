@@ -2520,6 +2520,10 @@
           grid-template-columns: repeat(5, 1fr);
         }
 
+        #carnet .ws-progress {
+          grid-template-columns: repeat(6, 1fr);
+        }
+
         .wd-case a.ws-browser {
           display: block;
           text-decoration: none;
@@ -3164,7 +3168,7 @@
           <div class="work-tabs" role="tablist" aria-label="Work categories">
             <button type="button" class="work-tab" role="tab" aria-selected="{{ tabSel0 }}" onClick="{{ goTab0 }}">Web Applications<span class="work-tab-count">04</span></button>
             <button type="button" class="work-tab" role="tab" aria-selected="{{ tabSel1 }}" onClick="{{ goTab1 }}">Android Apps<span class="work-tab-count">04</span></button>
-            <button type="button" class="work-tab" role="tab" aria-selected="{{ tabSel2 }}" onClick="{{ goTab2 }}">Web Design<span class="work-tab-count">03</span></button>
+            <button type="button" class="work-tab" role="tab" aria-selected="{{ tabSel2 }}" onClick="{{ goTab2 }}">Web Design<span class="work-tab-count">04</span></button>
             <button type="button" class="work-tab" role="tab" aria-selected="{{ tabSel3 }}" onClick="{{ goTab3 }}">App Design<span class="work-tab-count">01</span></button>
           </div>
 
@@ -3502,12 +3506,72 @@
               </div>
             </div>
             </div>
+            <!-- Case study: Carnet (concept) -->
+            <div class="ws wd-case" id="carnet">
+              <div class="ws-steps">
+                <div class="ws-step" data-on="1">
+                  <div class="ws-meta">
+                    <span class="ws-num">01 / 04</span>
+                    <span class="ws-chip">Luxury shopping app &middot; landing page</span>
+                    <span class="ws-badge" style="background:#B85520;">Concept project</span>
+                  </div>
+                  <h3 class="ws-title">Carnet</h3>
+                  <p class="ws-lede">A homepage for an app that puts you in touch with the sales associates at luxury stores, so the person who knows where your piece is can check, hold it and meet you there.</p>
+                  <ul class="ws-points">
+                    <li><b>Hero</b> &ldquo;Know someone&rdquo; in a bold and outlined headline over an editorial portrait, with a live &ldquo;on hold until Saturday&rdquo; note.</li>
+                    <li><b>Shop by piece</b> A photo grid of handbags, eveningwear, watches, jewellery and shoes, each with a one-line reason to ask.</li>
+                    <li><b>Ask once</b> Sample requests play out as chats, from the first message to the piece on hold.</li>
+                    <li><b>Trust</b> Sections on what associates do and &ldquo;good manners, built in&rdquo;: you start the chat, see real photos first and decide after trying it on.</li>
+                    <li><b>Look</b> A dark, fashion-magazine palette with blush accents, set in Archivo and Inter.</li>
+                  </ul>
+                  <div class="ws-kpis">
+                    <div><b>1</b><span>Long-scroll homepage</span></div>
+                    <div><b>iOS + Android</b><span>App download CTAs</span></div>
+                  </div>
+                  <p class="ws-role"><span>Role</span> UI/UX design and build</p>
+                  <div class="ws-tags"><span>UI design</span><span>Landing page</span><span>Responsive</span><span>Archivo</span><span>Inter</span><span>Vercel</span></div>
+                  <div class="ws-inline wd-shots">
+                    <img src="images/carnet-hero.webp" alt="Carnet Home section" loading="lazy" />
+                    <img src="images/carnet-piece.webp" alt="Carnet Shop by piece section" loading="lazy" />
+                    <img src="images/carnet-chat.webp" alt="Carnet Ask section" loading="lazy" />
+                  </div>
+                  <div class="ws-ctas">
+                    <a class="ws-cta" href="https://carnet-concept.vercel.app/" target="_blank" rel="noopener noreferrer">View live site &#8599;</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ws-stage">
+                <div class="ws-stage-inner">
+                  <a class="ws-browser" href="https://carnet-concept.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open the Carnet site">
+                    <span class="ws-bar"><i></i><i></i><i></i><span class="ws-url">{{ cnUrl }}</span></span>
+                    <div class="ws-screen">
+                      <img data-on="{{ cnOn0 }}" src="images/carnet-hero.webp" alt="Carnet Home section" loading="lazy" />
+                      <img data-on="{{ cnOn1 }}" src="images/carnet-piece.webp" alt="Carnet Shop by piece section" loading="lazy" />
+                      <img data-on="{{ cnOn2 }}" src="images/carnet-inside.webp" alt="Carnet Associates section" loading="lazy" />
+                      <img data-on="{{ cnOn3 }}" src="images/carnet-chat.webp" alt="Carnet Ask section" loading="lazy" />
+                      <img data-on="{{ cnOn4 }}" src="images/carnet-floor.webp" alt="Carnet Seen on the floor section" loading="lazy" />
+                      <img data-on="{{ cnOn5 }}" src="images/carnet-cta.webp" alt="Carnet Get the app section" loading="lazy" />
+                    </div>
+                  </a>
+                  <div class="ws-progress">
+                    <button type="button" data-on="{{ cnOn0 }}" onClick="{{ cnGo0 }}" aria-label="Show Home"><i></i><span>Home</span></button>
+                    <button type="button" data-on="{{ cnOn1 }}" onClick="{{ cnGo1 }}" aria-label="Show Shop by piece"><i></i><span>Shop by piece</span></button>
+                    <button type="button" data-on="{{ cnOn2 }}" onClick="{{ cnGo2 }}" aria-label="Show Associates"><i></i><span>Associates</span></button>
+                    <button type="button" data-on="{{ cnOn3 }}" onClick="{{ cnGo3 }}" aria-label="Show Ask"><i></i><span>Ask</span></button>
+                    <button type="button" data-on="{{ cnOn4 }}" onClick="{{ cnGo4 }}" aria-label="Show Seen on the floor"><i></i><span>Seen on the floor</span></button>
+                    <button type="button" data-on="{{ cnOn5 }}" onClick="{{ cnGo5 }}" aria-label="Show Get the app"><i></i><span>Get the app</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <!-- Case study: Mossé Skin (concept) -->
             <div class="ws wd-case" id="mosse">
               <div class="ws-steps">
                 <div class="ws-step" data-on="1">
                   <div class="ws-meta">
-                    <span class="ws-num">01 / 03</span>
+                    <span class="ws-num">02 / 04</span>
                     <span class="ws-chip">Skincare store &middot; Framer</span>
                     <span class="ws-badge" style="background:#B85520;">Concept project</span>
                   </div>
@@ -3570,7 +3634,7 @@
               <div class="ws-steps">
                 <div class="ws-step" data-on="1">
                   <div class="ws-meta">
-                    <span class="ws-num">02 / 03</span>
+                    <span class="ws-num">03 / 04</span>
                     <span class="ws-chip">Villa booking site &middot; Framer</span>
                     <span class="ws-badge" style="background:#B85520;">Concept project</span>
                   </div>
@@ -3628,7 +3692,7 @@
               <div class="ws-steps">
                 <div class="ws-step" data-on="1">
                   <div class="ws-meta">
-                    <span class="ws-num">03 / 03</span>
+                    <span class="ws-num">04 / 04</span>
                     <span class="ws-chip">Illustrator portfolio &middot; Framer</span>
                     <span class="ws-badge" style="background:#B85520;">Concept project</span>
                   </div>
@@ -4255,7 +4319,7 @@
   </x-dc>
   <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { name: '', email: '', type: '', brief: '', budget: '', timeline: '', sent: false, submitting: false, error: null, gallery: null, designX: '0px', designProgress: 0, activeProject: 0, demoOpen: false, activeTab: 0, mvShot: 0, cmShot: 0, msShot: 0 };
+  state = { name: '', email: '', type: '', brief: '', budget: '', timeline: '', sent: false, submitting: false, error: null, gallery: null, designX: '0px', designProgress: 0, activeProject: 0, demoOpen: false, activeTab: 0, mvShot: 0, cmShot: 0, msShot: 0, cnShot: 0 };
 
   constructor(props) {
     super(props);
@@ -4613,8 +4677,14 @@ class Component extends DCLogic {
       mv['msOn' + i] = this.state.msShot === i ? '1' : '0';
       mv['msGo' + i] = () => this.setState({ msShot: i });
     });
+    const CN_URLS = ['carnet-concept.vercel.app', 'carnet-concept.vercel.app/#pieces', 'carnet-concept.vercel.app/#associates', 'carnet-concept.vercel.app/#asks', 'carnet-concept.vercel.app/#floor', 'carnet-concept.vercel.app/#get'];
+    CN_URLS.forEach((u, i) => {
+      mv['cnOn' + i] = this.state.cnShot === i ? '1' : '0';
+      mv['cnGo' + i] = () => this.setState({ cnShot: i });
+    });
     return {
       ...mv,
+      cnUrl: CN_URLS[this.state.cnShot],
       msUrl: MS_URLS[this.state.msShot],
       cmUrl: CM_URLS[this.state.cmShot],
       mvUrl: MV_URLS[this.state.mvShot],
